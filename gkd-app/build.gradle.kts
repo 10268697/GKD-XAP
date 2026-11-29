@@ -29,8 +29,12 @@ android {
     namespace = "li.gkd.app"
     defaultConfig {
         applicationId = "li.songe.gkdxap"
-        versionCode = 162
-        versionName = "1.5.11"
+        versionCode = 163
+        versionName = "1.5.12"
+
+        // 仅对 src/androidTest 生效：这个值只会写进 test APK 的 <instrumentation> 标签，
+        // 不会出现在 app APK 的 manifest 里，也不参与 assembleGkdRelease。
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         vectorDrawables {
             useSupportLibrary = true
@@ -274,6 +278,12 @@ dependencies {
     testImplementation("org.robolectric:robolectric:4.18")
     testImplementation("androidx.compose.ui:ui-test-junit4:1.12.1")
     debugImplementation("androidx.compose.ui:ui-test-manifest:1.12.1")
+
+    // 逐页冒烟测试（src/androidTest/PageSmokeTest.kt）。只参与 test APK 的编译，
+    // 不会进入 app APK；发布 CI 也不跑 androidTest（runner 上没有设备）。
+    // 不需要 ui-test-junit4：测试只切路由、等帧，不查语义树（见该文件的类注释）。
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.test.runner)
     testImplementation(libs.ktor.client.mock)
     testImplementation(libs.ktor.server.test.host)
 

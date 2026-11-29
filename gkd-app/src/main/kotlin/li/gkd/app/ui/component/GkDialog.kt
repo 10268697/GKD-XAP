@@ -151,6 +151,12 @@ fun GkModalBottomSheet(
     // 做真实背景模糊（独立 window 采不到，只能画半透明色）。它内部按
     // `backdrop != null && isRuntimeShaderSupported()` 判定，条件不满足时退回 containerColor
     // 实色，所以不支持 RuntimeShader 的设备外观与旧实现一致，无需分叉两条路径。
+    //
+    // 注意宿主：`WindowBottomSheet` 是独立 window，自带渲染环境；`GlassBottomSheet` 走的是
+    // miuix 的 `DialogLayout`，只把状态推进 CompositionLocal 里的 `LocalDialogStates`，
+    // 真正绘制它的是 `MiuixScaffold` 的 `popupHost`（`MiuixPopupHost`）。所以调用方必须位于
+    // 某个 `MiuixScaffold` 之内，否则状态写进去了却没人渲染 —— 不显示、也不报错。
+    // `AppOverlayHost` 因此包了一层容器，见 `AppRoot`。
     GlassBottomSheet(
         onDismissRequest = onDismissRequest,
         show = show,
