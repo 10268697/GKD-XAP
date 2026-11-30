@@ -1,4 +1,4 @@
-# GKD-XAP 融合版
+# GKD-XAP 融合版 [![GitHub release](https://img.shields.io/github/v/release/10268697/GKD-XAP?label=release&color=2f6bff)](https://github.com/10268697/GKD-XAP/releases/latest)
 X:MIUIX     A:AI规则服务     P:PLUS版  
 最初版本来自上游[GKD-XA](https://github.com/84593320z/GKD-XA) 对其完成了修复应用列表点击排序闪退问题，并基于MIUIX 0.95-rc02重构界面。
 而GKD-XA是基于 [GKD](https://github.com/gkd-kit/gkd) 的 Android 自定义屏幕点击应用分支，界面 100% 保留原 MIUIX 风格，底层跟随上游新架构。
@@ -78,7 +78,7 @@ X:MIUIX     A:AI规则服务     P:PLUS版
 
 ## 安装
 
-从本仓库 [Releases](https://github.com/10268697/GKD-XAP/releases) 下载安装包。
+从本仓库 [最新 Release](https://github.com/10268697/GKD-XAP/releases/latest) 下载安装包（历史版本见 [全部 Releases](https://github.com/10268697/GKD-XAP/releases)）。
 
 构建需要 JDK 21 与 Android SDK 37，Gradle wrapper 使用仓库固定版本。发布包需配置固定签名；日常验证可用 `assembleGkdPerf`。升级前请导出备份，Android 不保证能覆盖安装较低版本，v1.5.2 私有目录也不由旧版直接读取。
 
