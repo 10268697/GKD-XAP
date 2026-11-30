@@ -5,7 +5,6 @@ import li.gkd.app.service.ButtonService
 import li.gkd.app.service.EventService
 import li.gkd.app.service.HttpService
 import li.gkd.app.service.StatusService
-import li.gkd.app.store.AppStore
 
 object ServiceController {
     fun setHttpEnabled(enabled: Boolean) = setEnabled(
@@ -32,14 +31,8 @@ object ServiceController {
         stop = EventService::stop,
     )
 
-    fun setStatusEnabled(enabled: Boolean) {
-        setEnabled(
-            enabled = enabled,
-            start = StatusService::start,
-            stop = StatusService::stop,
-        )
-        AppStore.updateSettings { it.copy(enableStatusService = enabled) }
-    }
+    // 状态服务的开关必须同时落库并校准兜底 Job，这三步要原子，交给 StatusService 自己串行。
+    fun setStatusEnabled(enabled: Boolean) = StatusService.setEnabled(enabled)
 
     private fun setEnabled(
         enabled: Boolean,

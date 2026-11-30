@@ -18,6 +18,7 @@ import li.gkd.app.permission.PermissionStates
 import li.gkd.app.priv.PrivilegeServiceStatus
 import li.gkd.app.priv.privilegeServiceStatusFlow
 import li.gkd.app.priv.uiAutomationFlow
+import li.gkd.app.store.AppStore
 import li.gkd.app.store.AppStore.actionCountFlow
 import li.gkd.app.store.AppStore.storeFlow
 import li.gkd.app.notif.replaceNotificationTemplate
@@ -123,24 +124,44 @@ class StatusService : LifecycleHookService() {
         val isRunning: StateFlow<Boolean>
             field = MutableStateFlow(false)
 
-        val needRestart
-            get() = appRuntimeReady.isCompleted
-                    && !CrashRecovery.isRecoveryBlocked
-                    && storeFlow.value.enableStatusService
-                    && !isRunning.value
-                    && PermissionStates.notification.updateAndGet()
-                    && PermissionStates.foregroundServiceSpecialUse.updateAndGet()
+        // 开关偏好、自动启动、JobScheduler 校准原本是三个独立入口：每个都先读 storeFlow 再动手，
+        // 交叉执行时会「刚关掉又被 autoStart 拉起来」，或者同一毫秒里 start 两次。
+        // 用一把锁把这三件事串起来，谁先进锁谁先落库，后来者读到的就是新状态。
+        internal val lifecycleLock = Any()
 
-        fun start() = IntentUtils.startForegroundServiceByClass(StatusService::class)
-        fun stop() = IntentUtils.stopServiceByClass(StatusService::class)
+        /** 是否该保留兜底 Job。只看偏好与权限，不看服务此刻是否在跑。 */
+        internal val shouldKeepBootWake
+            get() = appRuntimeReady.isCompleted && !CrashRecovery.isRecoveryBlocked &&
+                shouldKeepStatusServiceBootWake(
+                    enabled = storeFlow.value.enableStatusService,
+                    notificationPermissionGranted = PermissionStates.notification.updateAndGet(),
+                    foregroundServicePermissionGranted = PermissionStates.foregroundServiceSpecialUse.updateAndGet(),
+                )
+
+        val needRestart get() = !isRunning.value && shouldKeepBootWake
+
+        private fun start() = IntentUtils.startForegroundServiceByClass(StatusService::class)
+        private fun stop() = IntentUtils.stopServiceByClass(StatusService::class)
+
+        /** 开关的唯一入口：写偏好、起停服务、校准兜底 Job，三步在同一把锁内完成。 */
+        internal fun setEnabled(enabled: Boolean) {
+            synchronized(lifecycleLock) {
+                AppStore.updateSettings { it.copy(enableStatusService = enabled) }
+                try {
+                    if (enabled) start() else stop()
+                } finally {
+                    reconcileStatusServiceBootWake(app)
+                }
+            }
+        }
+
         private var lastAutoStart: Long? = null
         fun autoStart() {
-            if (!appRuntimeReady.isCompleted || CrashRecovery.isRecoveryBlocked) return
-            val now = SystemClock.elapsedRealtime()
-            if (lastAutoStart?.let { now - it < 1000 } == true) return
-            // 重启自动打开通知栏状态服务
-            // 需要已有服务或前台才能自主启动，否则报错 startForegroundService() not allowed due to mAllowStartForeground false
-            if (needRestart) {
+            synchronized(lifecycleLock) {
+                if (!needRestart) return
+                val now = SystemClock.elapsedRealtime()
+                if (lastAutoStart?.let { now - it < 1000 } == true) return
+                // 需要已有服务或前台才能自主启动，否则报错 startForegroundService() not allowed due to mAllowStartForeground false
                 start()
                 lastAutoStart = now
             }
