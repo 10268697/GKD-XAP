@@ -1,28 +1,34 @@
 // GKD-XA modification: use the same Miuix glyph family as the app; only domain glyphs lack a native equivalent.
 package priv.kit.ui.component
 
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
+import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.basic.Close
-import top.yukonga.miuix.kmp.icon.extended.Back
-import top.yukonga.miuix.kmp.icon.extended.Copy
-import top.yukonga.miuix.kmp.icon.extended.ExpandLess
-import top.yukonga.miuix.kmp.icon.extended.ExpandMore
-import top.yukonga.miuix.kmp.icon.extended.Play
-import top.yukonga.miuix.kmp.icon.extended.Report
+import top.yukonga.miuix.kmp.icon.symbol.Back
+import top.yukonga.miuix.kmp.icon.symbol.Close1
+import top.yukonga.miuix.kmp.icon.symbol.Copy
+import top.yukonga.miuix.kmp.icon.symbol.ExpandLess
+import top.yukonga.miuix.kmp.icon.symbol.ExpandMore1
+import top.yukonga.miuix.kmp.icon.symbol.Play
+import top.yukonga.miuix.kmp.icon.symbol.Report
+import top.yukonga.miuix.kmp.symbol.VariableSymbol
+import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
+import top.yukonga.miuix.kmp.theme.LocalContentColor
 
 internal object PrivilegeUiIcons {
-    val KeyboardArrowDown get() = MiuixIcons.Regular.ExpandMore
-    val KeyboardArrowUp get() = MiuixIcons.Regular.ExpandLess
-    val Warning get() = MiuixIcons.Regular.Report
-    val ContentCopy get() = MiuixIcons.Regular.Copy
-    val Close get() = MiuixIcons.Basic.Close
-    val ArrowBack get() = MiuixIcons.Regular.Back
-    val PlayArrow get() = MiuixIcons.Regular.Play
+    val KeyboardArrowDown get() = MiuixIcons.Symbol.ExpandMore1
+    val KeyboardArrowUp get() = MiuixIcons.Symbol.ExpandLess
+    val Warning get() = MiuixIcons.Symbol.Report
+    val ContentCopy get() = MiuixIcons.Symbol.Copy
+    val Close get() = MiuixIcons.Symbol.Close1
+    val ArrowBack get() = MiuixIcons.Symbol.Back
+    val PlayArrow get() = MiuixIcons.Symbol.Play
 
     val OpenInNew: ImageVector by lazy {
         ImageVector.Builder(
@@ -70,3 +76,17 @@ internal object PrivilegeUiIcons {
         }.build()
     }
 }
+
+/** Draws a miuix variable symbol with the same call shape as the old Miuix Icon overload. */
+@Composable
+internal fun PrivilegeIcon(
+    imageVector: VariableSymbol,
+    contentDescription: String?,
+    modifier: Modifier = Modifier,
+    tint: Color = LocalContentColor.current,
+) = Icon(
+    painter = rememberSymbolPainter(imageVector),
+    contentDescription = contentDescription,
+    modifier = modifier,
+    tint = tint,
+)

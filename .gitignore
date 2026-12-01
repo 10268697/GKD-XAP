@@ -28,3 +28,12 @@ local.properties
 # 发布流水线本地留档，不入库
 ci_release.apk
 /release/
+
+# 本地图标调研产物（对比页/截图/图库/一次性版本脚本），不入库
+/outputs/
+tools/all_symbols.json
+tools/extract_symbols.py
+tools/render_icon_compare.py
+tools/render_symbol_gallery.py
+tools/render_ui_compare.py
+tools/set_version_beta.py

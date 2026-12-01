@@ -286,7 +286,7 @@ private fun useLoadedSubsManagePage(
                             onClick = throttle(vm::toggleMatching),
                         )
                         PerfIconButton(
-                            imageVector = PerfIcon.PageInfo,
+                            imageVector = PerfIcon.Tune,
                             contentDescription = UiStrings.subscription_settings,
                             onClickLabel = UiStrings.settings_dialog_open,
                             onClick = { vm.setSettingsDialogVisible(true) },

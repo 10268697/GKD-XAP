@@ -1,5 +1,7 @@
 package li.gkd.app.feature.settings.ai
 
+import li.gkd.app.ui.component.GkIconSource
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -54,7 +56,7 @@ fun AiRowDivider(hasLeading: Boolean = true) {
 /** 行首圆角图标底座，对齐 MIUIX 设置的分组图标。 */
 @Composable
 fun AiRowIcon(
-    imageVector: ImageVector,
+    imageVector: GkIconSource,
     tint: Color = MiuixTheme.colorScheme.primary,
     enabled: Boolean = true,
 ) {

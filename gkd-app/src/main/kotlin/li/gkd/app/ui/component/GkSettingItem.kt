@@ -13,7 +13,6 @@ import li.gkd.app.text.UiStrings
 import li.gkd.app.util.TimeUtils.throttle
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import androidx.compose.ui.graphics.vector.ImageVector
 
 /** One native row implementation for both historical setting-item entry points. */
 @Composable
@@ -23,7 +22,7 @@ fun GkSettingItem(
     suffix: String? = null,
     suffixUnderline: Boolean = false,
     onSuffixClick: (() -> Unit)? = null,
-    imageVector: ImageVector? = GkIcons.KeyboardArrowRight,
+    imageVector: GkIconSource? = GkIcons.KeyboardArrowRight,
     onClick: (() -> Unit)? = null,
     onClickLabel: String? = null,
     subtitleMaxLines: Int = Int.MAX_VALUE,

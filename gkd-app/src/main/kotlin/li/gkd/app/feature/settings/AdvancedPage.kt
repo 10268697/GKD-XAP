@@ -360,7 +360,7 @@ private fun HttpServiceItem(
                 iconSize = 24.dp,
                 onClickLabel = UiStrings.http_settings_open,
                 onClick = onSettingsClick,
-                imageVector = GkIcons.PageInfo,
+                imageVector = GkIcons.Tune,
                 contentDescription = UiStrings.http_settings_button,
                 tint = if (settingsSelected) {
                     MiuixTheme.colorScheme.primary

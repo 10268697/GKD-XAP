@@ -10,14 +10,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
 import kotlin.math.sin
 
 @Composable
 fun GkRotatingLoadingIcon(
     modifier: Modifier = Modifier,
     loading: Boolean,
-    imageVector: ImageVector = GkIcons.Autorenew,
+    imageVector: GkIconSource = GkIcons.Autorenew,
 ) {
     val rotation = remember { Animatable(0f) }
     LaunchedEffect(loading) {

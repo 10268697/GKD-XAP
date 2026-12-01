@@ -1,5 +1,8 @@
 package li.gkd.app.feature.subscription
 
+import li.gkd.app.ui.component.GkIconSource
+import li.gkd.app.ui.component.asGkIconSource
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -167,16 +170,16 @@ private data class ControlStep(
     val reason: String,
     val stops: Boolean,
     val blocked: Boolean,
-    val icon: ImageVector,
+    val icon: GkIconSource,
     val appId: String? = null,
 )
 
 private fun switchLabel(enabled: Boolean) = if (enabled) UiStrings.action_turn_on else UiStrings.action_close
 
-private fun switchIcon(enabled: Boolean?): ImageVector = when (enabled) {
+private fun switchIcon(enabled: Boolean?): GkIconSource = when (enabled) {
     true -> GkIcons.ToggleOn
     false -> GkIcons.ToggleOff
-    null -> ToggleMid
+    null -> ToggleMid.asGkIconSource()
 }
 
 @Composable

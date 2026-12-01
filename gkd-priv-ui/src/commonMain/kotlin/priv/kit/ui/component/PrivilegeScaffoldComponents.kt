@@ -34,6 +34,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.res.stringResource
@@ -147,7 +150,7 @@ internal fun PrivilegeUiScreenScope.PermissionRestrictionWarning() {
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(
+                PrivilegeIcon(
                     modifier = Modifier.size(24.dp),
                     imageVector = PrivilegeUiIcons.Warning,
                     contentDescription = null,
@@ -330,7 +333,7 @@ internal fun PrivilegeUiScreenScope.ServiceStatusPanel() {
             ),
             background = PrivilegeMiuixTheme.colorScheme.tertiaryContainer,
             foreground = PrivilegeMiuixTheme.colorScheme.onTertiaryContainer,
-            icon = PrivilegeUiIcons.Stop,
+            icon = rememberVectorPainter(PrivilegeUiIcons.Stop),
             iconDescription = stringResource(R.string.priv_ui_service_stop_action_description),
             actionContainer = PrivilegeMiuixTheme.colorScheme.errorContainer,
             actionForeground = PrivilegeMiuixTheme.colorScheme.onErrorContainer,
@@ -340,7 +343,7 @@ internal fun PrivilegeUiScreenScope.ServiceStatusPanel() {
             detail = state.runtimeStatusDetail(),
             background = PrivilegeMiuixTheme.colorScheme.surfaceContainerLow,
             foreground = PrivilegeMiuixTheme.colorScheme.onSurface,
-            icon = PrivilegeUiIcons.Stop,
+            icon = rememberVectorPainter(PrivilegeUiIcons.Stop),
             iconDescription = stringResource(R.string.priv_ui_start_cancel_action),
             actionContainer = PrivilegeMiuixTheme.colorScheme.errorContainer,
             actionForeground = PrivilegeMiuixTheme.colorScheme.onErrorContainer,
@@ -350,7 +353,7 @@ internal fun PrivilegeUiScreenScope.ServiceStatusPanel() {
             detail = state.runtimeStatusDetail(),
             background = PrivilegeMiuixTheme.colorScheme.surfaceContainerLow,
             foreground = PrivilegeMiuixTheme.colorScheme.onSurface,
-            icon = PrivilegeUiIcons.Stop,
+            icon = rememberVectorPainter(PrivilegeUiIcons.Stop),
             iconDescription = stringResource(R.string.priv_ui_start_cancelling_action),
             actionContainer = PrivilegeMiuixTheme.colorScheme.errorContainer,
             actionForeground = PrivilegeMiuixTheme.colorScheme.onErrorContainer,
@@ -361,7 +364,7 @@ internal fun PrivilegeUiScreenScope.ServiceStatusPanel() {
             detail = state.runtimeStatusDetail(),
             background = PrivilegeMiuixTheme.colorScheme.surfaceContainerLow,
             foreground = PrivilegeMiuixTheme.colorScheme.onSurface,
-            icon = PrivilegeUiIcons.PlayArrow,
+            icon = rememberSymbolPainter(PrivilegeUiIcons.PlayArrow),
             iconDescription = stringResource(R.string.priv_ui_service_start_action_description),
             actionContainer = PrivilegeMiuixTheme.colorScheme.primaryContainer,
             actionForeground = PrivilegeMiuixTheme.colorScheme.onPrimaryContainer,
@@ -471,7 +474,7 @@ internal fun PrivilegeUiScreenScope.ServiceStatusPanel() {
                 ) {
                     Icon(
                         modifier = Modifier.size(22.dp),
-                        imageVector = icon,
+                        painter = icon,
                         contentDescription = iconDescription,
                     )
                 }
@@ -548,7 +551,7 @@ internal fun PrivilegeUiScreenScope.StartupLogPanel() {
                         showFeedback(copiedMessage)
                     },
                 ) {
-                    Icon(
+                    PrivilegeIcon(
                         modifier = Modifier.size(18.dp),
                         imageVector = PrivilegeUiIcons.ContentCopy,
                         contentDescription = copyLogDescription,
@@ -568,7 +571,7 @@ internal fun PrivilegeUiScreenScope.StartupLogPanel() {
                         actions.clearStartupLog()
                     },
                 ) {
-                    Icon(
+                    PrivilegeIcon(
                         modifier = Modifier.size(18.dp),
                         imageVector = PrivilegeUiIcons.Close,
                         contentDescription = closeLogDescription,
@@ -626,7 +629,7 @@ private data class StatusUi(
     val detail: String,
     val background: Color,
     val foreground: Color,
-    val icon: androidx.compose.ui.graphics.vector.ImageVector,
+    val icon: Painter,
     val iconDescription: String,
     val actionContainer: Color,
     val actionForeground: Color,

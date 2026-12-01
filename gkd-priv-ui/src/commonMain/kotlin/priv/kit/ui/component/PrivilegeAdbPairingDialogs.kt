@@ -160,7 +160,7 @@ internal fun PrivilegeUiScreenScope.WirelessAdbPairingDialog() {
                                 style = PrivilegeMiuixTheme.typography.labelLarge,
                                 color = PrivilegeMiuixTheme.colorScheme.primary,
                             )
-                            Icon(
+                            PrivilegeIcon(
                                 imageVector = if (inputMethodsExpanded) PrivilegeUiIcons.KeyboardArrowUp
                                     else PrivilegeUiIcons.KeyboardArrowDown,
                                 contentDescription = null,

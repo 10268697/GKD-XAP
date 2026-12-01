@@ -1,5 +1,7 @@
 package li.gkd.app.ui.home
 
+import li.gkd.app.ui.component.GkIconSource
+
 import android.view.KeyEvent
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedVisibility
@@ -430,7 +432,7 @@ fun useSettingsPage(): ScaffoldExt {
                     },
                     suffixIcon = {
                         PerfIconButton(
-                            imageVector = PerfIcon.PageInfo,
+                            imageVector = PerfIcon.Tune,
                             contentDescription = "提示设置",
                             onClickLabel = "打开提示设置弹窗",
                             onClick = { showToastSettingsDlg = !showToastSettingsDlg },
@@ -833,7 +835,7 @@ private fun BlockA11yDialog(onDismissRequest: () -> Unit) = GkFullscreenDialog(o
 @Composable
 private fun RequiredTextItem(
     text: String,
-    imageVector: ImageVector? = null,
+    imageVector: GkIconSource? = null,
     enabled: Boolean = false,
     onClick: (() -> Unit)? = null,
     onClickLabel: String? = null,

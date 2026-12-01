@@ -361,7 +361,7 @@ private fun AdbConnectionWarning() {
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(
+                PrivilegeIcon(
                     modifier = Modifier.size(20.dp),
                     imageVector = PrivilegeUiIcons.Warning,
                     contentDescription = null,

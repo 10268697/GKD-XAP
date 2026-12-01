@@ -50,7 +50,7 @@ internal fun PrivilegeTopBar(onBack: () -> Unit, backEnabled: Boolean = true) {
             val backDescription = stringResource(R.string.priv_ui_nav_back)
             PrivilegeIconTooltip(text = backDescription, modifier = Modifier) {
                 PrivilegeIconButton(enabled = backEnabled, onClick = onBack) {
-                    Icon(
+                    PrivilegeIcon(
                         imageVector = PrivilegeUiIcons.ArrowBack,
                         contentDescription = backDescription,
                     )

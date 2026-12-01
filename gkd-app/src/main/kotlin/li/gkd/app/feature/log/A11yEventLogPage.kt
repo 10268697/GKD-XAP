@@ -1,5 +1,7 @@
 package li.gkd.app.feature.log
 
+import li.gkd.app.ui.component.GkIconSource
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -239,7 +241,7 @@ private fun EventLogEntry(eventLog: A11yEventLog, onClick: () -> Unit) {
 
 @Composable
 private fun EventLogSummary(
-    icon: ImageVector,
+    icon: GkIconSource,
     text: String,
     maxLines: Int,
 ) {

@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import li.gkd.app.text.UiStrings
 import li.gkd.app.ui.component.GkIcons
+import li.gkd.app.ui.component.asImageVectorOrNull
 import li.gkd.app.ui.component.GkTooltipIconButtonBox
 import li.songe.morph.compose.AnimatedMorphIcon
 import li.songe.morph.compose.MorphOptions
@@ -25,8 +26,8 @@ fun GkBackCloseIcon(
     contentDescription = contentDescription,
 ) {
     AnimatedMorphIcon(
-        from = GkIcons.Close,
-        to = GkIcons.ArrowBack,
+        from = GkIcons.Close.asImageVectorOrNull()!!,
+        to = GkIcons.ArrowBack.asImageVectorOrNull()!!,
         targetState = backOrClose,
         modifier = modifier.size(24.dp),
         contentDescription = contentDescription,

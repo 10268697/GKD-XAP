@@ -1,5 +1,8 @@
 package li.gkd.app.ui.home
 
+import li.gkd.app.ui.component.GkIconSource
+import li.gkd.app.ui.component.asImageVectorOrNull
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -65,7 +68,7 @@ import top.yukonga.miuix.kmp.basic.Scaffold as MiuixScaffold
 sealed class BottomNavItem(
     val key: Int,
     val label: String,
-    val icon: ImageVector,
+    val icon: GkIconSource,
 ) {
     object Dashboard : BottomNavItem(
         key = 0,
@@ -298,7 +301,7 @@ private fun MiuixDockedNavScaffold(
                             MiuixNavigationBarItem(
                                 selected = index == selectedIndex,
                                 onClick = { mainVm.handleClickTab(item) },
-                                icon = item.icon,
+                                icon = item.icon.asImageVectorOrNull()!!,
                                 label = item.label,
                             )
                         }
@@ -405,7 +408,7 @@ private fun MiuixFloatingNavScaffold(
                             .fillMaxWidth(),
                     ) {
                         val barItems = remember(navItems) {
-                            navItems.map { GlassNavigationItem(icon = it.icon, label = it.label) }
+                            navItems.map { GlassNavigationItem(icon = it.icon.asImageVectorOrNull()!!, label = it.label) }
                         }
                         if (liquidGlass) {
                             GlassNavigationBar(
@@ -435,7 +438,7 @@ private fun MiuixFloatingNavScaffold(
                                     FloatingNavigationBarItem(
                                         selected = index == selectedIndex,
                                         onClick = { mainVm.handleClickTab(item) },
-                                        icon = item.icon,
+                                        icon = item.icon.asImageVectorOrNull()!!,
                                         label = item.label,
                                     )
                                 }

@@ -48,6 +48,7 @@ import li.gkd.app.feature.log.ActivityLogRoute
 import li.gkd.app.ui.AppConfigRoute
 import li.gkd.app.ui.PrivilegeServiceRoute
 import li.gkd.app.ui.WebViewRoute
+import li.gkd.app.ui.component.GkIcon
 import li.gkd.app.ui.component.GkTooltipIconButtonBox
 import li.gkd.app.ui.component.GroupNameText
 import li.gkd.app.ui.component.PerfIcon
@@ -345,7 +346,7 @@ private fun StatusOverviewSection() {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Icon(
+                GkIcon(
                     modifier = Modifier.size(32.dp),
                     imageVector = if (serviceRunning) PerfIcon.Check else PerfIcon.WarningAmber,
                     tint = statusColors.icon,

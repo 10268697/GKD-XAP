@@ -1,5 +1,7 @@
 package li.gkd.app.ui.component
 
+import li.gkd.app.ui.component.GkIconSource
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -13,7 +15,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import li.gkd.app.text.UiStrings
@@ -31,8 +32,8 @@ enum class RuleProperty {
         Restricted -> UiStrings.rule_current_restrictions
     }
 
-    val icon: ImageVector get() = when (this) {
-        CustomSetting -> ResetSettings
+    val icon: GkIconSource get() = when (this) {
+        CustomSetting -> ResetSettings.asGkIconSource()
         Personal -> GkIcons.Filter
         Restricted -> GkIcons.WarningAmber
     }

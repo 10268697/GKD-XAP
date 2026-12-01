@@ -23,7 +23,7 @@ dependencies {
     api("io.github.priv-kit:priv-core:0.20.0")
     implementation("io.github.priv-kit:priv-shared:0.20.0")
     api(libs.miuix.ui)
-    implementation(libs.miuix.icons)
+    implementation(libs.miuix.icons.symbol)
     api(libs.compose.ui)
     implementation(libs.compose.animation)
     api("androidx.compose.foundation:foundation:1.12.1")

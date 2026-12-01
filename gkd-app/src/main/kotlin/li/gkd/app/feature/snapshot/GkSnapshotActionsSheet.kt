@@ -1,5 +1,7 @@
 package li.gkd.app.feature.snapshot
 
+import li.gkd.app.ui.component.GkIconSource
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -194,7 +196,7 @@ private fun SnapshotActionsHeader(
 
 @Composable
 private fun SnapshotActionRow(
-    icon: ImageVector,
+    icon: GkIconSource,
     title: String,
     onClick: () -> Unit,
     subtitle: String? = null,

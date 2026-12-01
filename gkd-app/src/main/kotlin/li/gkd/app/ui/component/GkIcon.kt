@@ -1,64 +1,74 @@
 package li.gkd.app.ui.component
 
 import li.gkd.app.text.UiStrings
+import li.gkd.app.ui.icon.SymbolSettings
+import li.gkd.app.ui.icon.SymbolHomeScreen
+import li.gkd.app.ui.icon.SymbolListView
+import li.gkd.app.ui.icon.SymbolGridView
+import li.gkd.app.ui.icon.SymbolClose1
+import li.gkd.app.ui.icon.SymbolBack
+import li.gkd.app.ui.icon.SymbolLock
 import androidx.compose.animation.core.tween
-import androidx.compose.material.icons.Icons
 import li.songe.morph.compose.AnimatedMorphIcon
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material.icons.filled.Memory
-import androidx.compose.material.icons.outlined.AutoMode
-import androidx.compose.material.icons.outlined.DarkMode
-import androidx.compose.material.icons.outlined.LightMode
-import androidx.compose.material.icons.outlined.Notifications
-import androidx.compose.material.icons.outlined.BrightnessAuto
-import androidx.compose.material.icons.outlined.ToggleOff
-import androidx.compose.material.icons.outlined.ToggleOn
-import androidx.compose.material.icons.outlined.VerifiedUser
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Add
-import top.yukonga.miuix.kmp.icon.extended.Back
-import top.yukonga.miuix.kmp.icon.extended.Blocklist
-import top.yukonga.miuix.kmp.icon.extended.ChevronForward
-import top.yukonga.miuix.kmp.icon.extended.Copy
-import top.yukonga.miuix.kmp.icon.extended.Delete
-import top.yukonga.miuix.kmp.icon.extended.Download
-import top.yukonga.miuix.kmp.icon.extended.Edit
-import top.yukonga.miuix.kmp.icon.extended.ExpandLess
-import top.yukonga.miuix.kmp.icon.extended.ExpandMore
-import top.yukonga.miuix.kmp.icon.extended.Forward
-import top.yukonga.miuix.kmp.icon.extended.GridView
-import top.yukonga.miuix.kmp.icon.extended.Help
-import top.yukonga.miuix.kmp.icon.extended.Home
-import top.yukonga.miuix.kmp.icon.extended.Image
-import top.yukonga.miuix.kmp.icon.extended.Info
-import top.yukonga.miuix.kmp.icon.extended.Layers
-import top.yukonga.miuix.kmp.icon.extended.Link
-import top.yukonga.miuix.kmp.icon.extended.ListView
-import top.yukonga.miuix.kmp.icon.extended.Lock
-import top.yukonga.miuix.kmp.icon.extended.Months
-import top.yukonga.miuix.kmp.icon.extended.More
-import top.yukonga.miuix.kmp.icon.extended.Ok
-import top.yukonga.miuix.kmp.icon.extended.Photos
-import top.yukonga.miuix.kmp.icon.extended.Play
-import top.yukonga.miuix.kmp.icon.extended.Promotions
-import top.yukonga.miuix.kmp.icon.extended.Recent
-import top.yukonga.miuix.kmp.icon.extended.Refresh
-import top.yukonga.miuix.kmp.icon.extended.Remove
-import top.yukonga.miuix.kmp.icon.extended.Rename
-import top.yukonga.miuix.kmp.icon.extended.Report
-import top.yukonga.miuix.kmp.icon.extended.Scan
-import top.yukonga.miuix.kmp.icon.extended.Settings
-import top.yukonga.miuix.kmp.icon.extended.Share
-import top.yukonga.miuix.kmp.icon.extended.Sort
-import top.yukonga.miuix.kmp.icon.extended.Timer
-import top.yukonga.miuix.kmp.icon.extended.Translate
-import top.yukonga.miuix.kmp.icon.extended.SelectAll
-import top.yukonga.miuix.kmp.icon.extended.Replace
-import top.yukonga.miuix.kmp.icon.extended.Filter
-import top.yukonga.miuix.kmp.icon.basic.Check
-import top.yukonga.miuix.kmp.icon.basic.Close
-import top.yukonga.miuix.kmp.icon.basic.ArrowUpDown
-import top.yukonga.miuix.kmp.icon.basic.Search
+import top.yukonga.miuix.kmp.icon.symbol.Add
+import top.yukonga.miuix.kmp.icon.symbol.Back
+import top.yukonga.miuix.kmp.icon.symbol.Blocklist
+import top.yukonga.miuix.kmp.icon.symbol.ChevronForward
+import top.yukonga.miuix.kmp.icon.symbol.Copy
+import top.yukonga.miuix.kmp.icon.symbol.Delete
+import top.yukonga.miuix.kmp.icon.symbol.Download
+import top.yukonga.miuix.kmp.icon.symbol.Edit
+import top.yukonga.miuix.kmp.icon.symbol.ExpandLess
+import top.yukonga.miuix.kmp.icon.symbol.ExpandMore1
+import top.yukonga.miuix.kmp.icon.symbol.Filter
+import top.yukonga.miuix.kmp.icon.symbol.Forward
+import top.yukonga.miuix.kmp.icon.symbol.GridView
+import top.yukonga.miuix.kmp.icon.symbol.Help
+import top.yukonga.miuix.kmp.icon.symbol.HomeScreen
+import top.yukonga.miuix.kmp.icon.symbol.Image
+import top.yukonga.miuix.kmp.icon.symbol.Info
+import top.yukonga.miuix.kmp.icon.symbol.Layers
+import top.yukonga.miuix.kmp.icon.symbol.Link
+import top.yukonga.miuix.kmp.icon.symbol.ListView
+import top.yukonga.miuix.kmp.icon.symbol.Months
+import top.yukonga.miuix.kmp.icon.symbol.More
+import top.yukonga.miuix.kmp.icon.symbol.Ok
+import top.yukonga.miuix.kmp.icon.symbol.Photos
+import top.yukonga.miuix.kmp.icon.symbol.Play
+import top.yukonga.miuix.kmp.icon.symbol.Promotions
+import top.yukonga.miuix.kmp.icon.symbol.Recent
+import top.yukonga.miuix.kmp.icon.symbol.Refresh
+import top.yukonga.miuix.kmp.icon.symbol.Remove1
+import top.yukonga.miuix.kmp.icon.symbol.Rename
+import top.yukonga.miuix.kmp.icon.symbol.Report
+import top.yukonga.miuix.kmp.icon.symbol.Scan
+import top.yukonga.miuix.kmp.icon.symbol.Search
+import top.yukonga.miuix.kmp.icon.symbol.SelectAll
+import top.yukonga.miuix.kmp.icon.symbol.Settings
+import top.yukonga.miuix.kmp.icon.symbol.Share
+import top.yukonga.miuix.kmp.icon.symbol.Sort1
+import top.yukonga.miuix.kmp.icon.symbol.Timer
+import top.yukonga.miuix.kmp.icon.symbol.Translate
+import top.yukonga.miuix.kmp.icon.symbol.Replace
+import top.yukonga.miuix.kmp.icon.symbol.Ai
+import top.yukonga.miuix.kmp.icon.symbol.AuthenticityCheck
+import top.yukonga.miuix.kmp.icon.symbol.DisplayBrightness
+import top.yukonga.miuix.kmp.icon.symbol.ExpandList
+import top.yukonga.miuix.kmp.icon.symbol.MemoryFunction
+import top.yukonga.miuix.kmp.icon.symbol.Notifications
+import top.yukonga.miuix.kmp.icon.symbol.OpenWithOtherApp
+import top.yukonga.miuix.kmp.icon.symbol.Theme
+import top.yukonga.miuix.kmp.icon.symbol.ThemeCategories
+import top.yukonga.miuix.kmp.icon.symbol.Document
+import top.yukonga.miuix.kmp.icon.symbol.Rocket
+import top.yukonga.miuix.kmp.icon.symbol.Prohibit
+import top.yukonga.miuix.kmp.icon.symbol.Calories
+import top.yukonga.miuix.kmp.icon.symbol.MindMap
+import top.yukonga.miuix.kmp.icon.symbol.Pause
+import top.yukonga.miuix.kmp.icon.symbol.Tune
+import top.yukonga.miuix.kmp.symbol.VariableSymbol
+import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.glass.GlassIconButton
@@ -77,6 +87,55 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
+/** Unified icon type bridging legacy ImageVector glyphs and miuix 0.9.5-rc03 variable symbols. */
+sealed interface GkIconSource {
+    data class Vector(val imageVector: ImageVector) : GkIconSource
+    data class Symbol(val symbol: VariableSymbol) : GkIconSource
+}
+
+fun ImageVector.asGkIconSource(): GkIconSource = GkIconSource.Vector(this)
+fun VariableSymbol.asGkIconSource(): GkIconSource = GkIconSource.Symbol(this)
+
+/** Only Vector sources can be morphed; Symbol sources fall back to a static draw. */
+fun GkIconSource.asImageVectorOrNull(): ImageVector? = (this as? GkIconSource.Vector)?.imageVector
+
+@Composable
+fun GkIcon(
+    imageVector: GkIconSource,
+    modifier: Modifier = Modifier,
+    tint: Color = LocalContentColor.current,
+    contentDescription: String? = getIconDefaultDesc(imageVector),
+    animateMorph: Boolean = false,
+) {
+    when (imageVector) {
+        is GkIconSource.Symbol -> Icon(
+            painter = rememberSymbolPainter(imageVector.symbol),
+            modifier = modifier,
+            contentDescription = contentDescription,
+            tint = tint,
+        )
+        is GkIconSource.Vector -> {
+            val vector = imageVector.imageVector
+            if (animateMorph) {
+                AnimatedMorphIcon(
+                    imageVector = vector,
+                    modifier = modifier,
+                    contentDescription = contentDescription,
+                    tint = tint,
+                    animationSpec = tween(300),
+                )
+            } else {
+                Icon(
+                    imageVector = vector,
+                    modifier = modifier,
+                    contentDescription = contentDescription,
+                    tint = tint,
+                )
+            }
+        }
+    }
+}
+
 @Composable
 fun GkIcon(
     imageVector: ImageVector,
@@ -84,24 +143,13 @@ fun GkIcon(
     tint: Color = LocalContentColor.current,
     contentDescription: String? = getIconDefaultDesc(imageVector),
     animateMorph: Boolean = false,
-) {
-    if (animateMorph) {
-        AnimatedMorphIcon(
-            imageVector = imageVector,
-            modifier = modifier,
-            contentDescription = contentDescription,
-            tint = tint,
-            animationSpec = tween(300),
-        )
-    } else {
-        Icon(
-            imageVector = imageVector,
-            modifier = modifier,
-            contentDescription = contentDescription,
-            tint = tint,
-        )
-    }
-}
+) = GkIcon(
+    imageVector = imageVector.asGkIconSource(),
+    modifier = modifier,
+    tint = tint,
+    contentDescription = contentDescription,
+    animateMorph = animateMorph,
+)
 
 /** Material-free colors for [GkIconButton], including explicit disabled-state colors. */
 @Immutable
@@ -132,15 +180,14 @@ object GkIconButtonDefaults {
 }
 
 @Composable
-fun GkIconButton(
-    imageVector: ImageVector,
+private fun GkIconButtonShell(
+    contentDescription: String?,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    colors: GkIconButtonColors = GkIconButtonDefaults.iconButtonColors(),
-    contentDescription: String? = getIconDefaultDesc(imageVector),
-    onClickLabel: String? = null,
-    animateMorph: Boolean = false,
+    modifier: Modifier,
+    enabled: Boolean,
+    colors: GkIconButtonColors,
+    onClickLabel: String?,
+    icon: @Composable (tint: Color) -> Unit,
 ) = GkTooltipIconButtonBox(
     contentDescription = contentDescription,
 ) {
@@ -157,12 +204,7 @@ fun GkIconButton(
             backdrop = LocalLayerBackdrop.current,
             size = GkIconButtonDefaults.MinTouchTargetSize,
         ) {
-            GkIcon(
-                imageVector = imageVector,
-                contentDescription = contentDescription,
-                tint = colors.contentColor,
-                animateMorph = animateMorph,
-            )
+            icon(colors.contentColor)
         }
     } else {
         IconButton(
@@ -180,17 +222,67 @@ fun GkIconButton(
             minWidth = GkIconButtonDefaults.MinTouchTargetSize,
             minHeight = GkIconButtonDefaults.MinTouchTargetSize,
         ) {
-            GkIcon(
-                imageVector = imageVector,
-                contentDescription = contentDescription,
-                tint = if (enabled) colors.contentColor else colors.disabledContentColor,
-                animateMorph = animateMorph,
-            )
+            icon(if (enabled) colors.contentColor else colors.disabledContentColor)
         }
     }
 }
 
-fun getIconDefaultDesc(imageVector: ImageVector): String? = when (imageVector) {
+@Composable
+fun GkIconButton(
+    imageVector: ImageVector,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    colors: GkIconButtonColors = GkIconButtonDefaults.iconButtonColors(),
+    contentDescription: String? = getIconDefaultDesc(imageVector),
+    onClickLabel: String? = null,
+    animateMorph: Boolean = false,
+) = GkIconButtonShell(
+    contentDescription = contentDescription,
+    onClick = onClick,
+    modifier = modifier,
+    enabled = enabled,
+    colors = colors,
+    onClickLabel = onClickLabel,
+) { tint ->
+    GkIcon(
+        imageVector = imageVector,
+        contentDescription = contentDescription,
+        tint = tint,
+        animateMorph = animateMorph,
+    )
+}
+
+@Composable
+fun GkIconButton(
+    imageVector: GkIconSource,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    colors: GkIconButtonColors = GkIconButtonDefaults.iconButtonColors(),
+    contentDescription: String? = getIconDefaultDesc(imageVector),
+    onClickLabel: String? = null,
+    animateMorph: Boolean = false,
+) = GkIconButtonShell(
+    contentDescription = contentDescription,
+    onClick = onClick,
+    modifier = modifier,
+    enabled = enabled,
+    colors = colors,
+    onClickLabel = onClickLabel,
+) { tint ->
+    GkIcon(
+        imageVector = imageVector,
+        contentDescription = contentDescription,
+        tint = tint,
+        animateMorph = animateMorph,
+    )
+}
+
+fun getIconDefaultDesc(imageVector: ImageVector): String? =
+    getIconDefaultDesc(imageVector.asGkIconSource())
+
+fun getIconDefaultDesc(imageVector: GkIconSource): String? = when (imageVector) {
     GkIcons.Add -> UiStrings.action_add
     GkIcons.Edit -> UiStrings.action_edit
     GkIcons.Delete -> UiStrings.action_delete
@@ -209,70 +301,80 @@ fun getIconDefaultDesc(imageVector: ImageVector): String? = when (imageVector) {
     else -> null
 }
 
-/** Regular-weight native glyphs; specialized device/rule symbols retain their domain shapes. */
+/**
+ * Single facade for all app icons.
+ *
+ * miuix 0.9.5-rc03 replaced its ImageVector families with variable symbols. Entries backed by
+ * MiuixIcons.Symbol are VariableSymbol; domain glyphs and a few icons that need ImageVector for
+ * morphing or a typed call site stay as ImageVector. Call sites keep the `imageVector =` name.
+ */
 object GkIcons {
-    val Search get() = MiuixIcons.Basic.Search
-    val SelectAll get() = MiuixIcons.Regular.SelectAll
-    val InvertSelection get() = MiuixIcons.Regular.Replace
-    val Filter get() = MiuixIcons.Regular.Filter
-    val PlayArrow get() = MiuixIcons.Regular.Play
-    val Link get() = MiuixIcons.Regular.Link
-    val CheckCircle get() = MiuixIcons.Regular.Ok
-    val RemoveCircleOutline get() = MiuixIcons.Regular.Remove
-    val StackedDocuments get() = li.gkd.app.ui.icon.StackedDocuments
-    val PageInfo get() = li.gkd.app.ui.icon.PageInfo
-    val FlashOn get() = li.gkd.app.ui.icon.FlashOn
-    val FlashOff get() = li.gkd.app.ui.icon.FlashOff
-    val Block get() = MiuixIcons.Regular.Blocklist
-    val History get() = MiuixIcons.Regular.Recent
-    val Schedule get() = MiuixIcons.Regular.Timer
-    val CollapseContent get() = li.gkd.app.ui.icon.CollapseContent
-    val ExpandContent get() = li.gkd.app.ui.icon.ExpandContent
-    val Sort get() = MiuixIcons.Regular.Sort
-    val Add get() = MiuixIcons.Regular.Add
-    val KeyboardArrowRight get() = MiuixIcons.Regular.ChevronForward
-    val ContentCopy get() = MiuixIcons.Regular.Copy
-    val MoreVert get() = MiuixIcons.Regular.More
-    val ArrowBack get() = MiuixIcons.Regular.Back
-    val Android get() = li.gkd.app.ui.icon.AndroidHead
-    val Edit get() = MiuixIcons.Regular.Edit
-    val Share get() = MiuixIcons.Regular.Share
-    val Delete get() = MiuixIcons.Regular.Delete
-    val Close get() = MiuixIcons.Basic.Close
-    val OpenInNew get() = Icons.AutoMirrored.Outlined.OpenInNew
-    val Settings get() = MiuixIcons.Regular.Settings
-    val Home get() = MiuixIcons.Regular.Home
-    val FormatListBulleted get() = MiuixIcons.Regular.ListView
-    val CalendarMonth get() = MiuixIcons.Regular.Months
-    val Apps get() = MiuixIcons.Regular.GridView
-    val Info get() = MiuixIcons.Regular.Info
-    val Flowchart get() = li.gkd.app.ui.icon.Flowchart
-    val ToggleOff get() = Icons.Outlined.ToggleOff
-    val ToggleOn get() = Icons.Outlined.ToggleOn
-    val HelpOutline get() = MiuixIcons.Regular.Help
-    val ArrowForward get() = MiuixIcons.Regular.Forward
-    val Image get() = MiuixIcons.Regular.Image
-    val AddPhotoAlternate get() = MiuixIcons.Regular.Photos
-    val WarningAmber get() = MiuixIcons.Regular.Report
-    val RocketLaunch get() = MiuixIcons.Regular.Promotions
-    val CenterFocusWeak get() = MiuixIcons.Regular.Scan
-    val AutoMode get() = Icons.Outlined.AutoMode
-    val BrightnessAuto get() = Icons.Outlined.BrightnessAuto
-    val LightMode get() = Icons.Outlined.LightMode
-    val DarkMode get() = Icons.Outlined.DarkMode
-    val VerifiedUser get() = Icons.Outlined.VerifiedUser
-    val Autorenew get() = MiuixIcons.Regular.Refresh
-    val UnfoldMore get() = MiuixIcons.Basic.ArrowUpDown
-    val ExpandLess get() = MiuixIcons.Regular.ExpandLess
-    val ExpandMore get() = MiuixIcons.Regular.ExpandMore
-    val Memory get() = Icons.Default.Memory
-    val Notifications get() = Icons.Outlined.Notifications
-    val Layers get() = MiuixIcons.Regular.Layers
-    val Lock get() = MiuixIcons.Regular.Lock
-    val Title get() = MiuixIcons.Regular.Rename
-    val TextFields get() = MiuixIcons.Regular.Translate
-    val ArrowDownward get() = MiuixIcons.Regular.Download
-    val Check get() = MiuixIcons.Basic.Check
+    val Search: GkIconSource get() = MiuixIcons.Symbol.Search.asGkIconSource()
+    val SelectAll: GkIconSource get() = MiuixIcons.Symbol.SelectAll.asGkIconSource()
+    val InvertSelection: GkIconSource get() = MiuixIcons.Symbol.Replace.asGkIconSource()
+    val Filter: GkIconSource get() = MiuixIcons.Symbol.Filter.asGkIconSource()
+    val PlayArrow: GkIconSource get() = MiuixIcons.Symbol.Play.asGkIconSource()
+    val Link: GkIconSource get() = MiuixIcons.Symbol.Link.asGkIconSource()
+    val CheckCircle: GkIconSource get() = MiuixIcons.Symbol.Ok.asGkIconSource()
+    val RemoveCircleOutline: GkIconSource get() = MiuixIcons.Symbol.Remove1.asGkIconSource()
+    val StackedDocuments: GkIconSource get() = MiuixIcons.Symbol.Document.asGkIconSource()
+    val Tune: GkIconSource get() = MiuixIcons.Symbol.Tune.asGkIconSource()
+    val FlashOn: GkIconSource get() = MiuixIcons.Symbol.Rocket.asGkIconSource()
+    val FlashOff: GkIconSource get() = MiuixIcons.Symbol.Prohibit.asGkIconSource()
+    val Block: GkIconSource get() = MiuixIcons.Symbol.Blocklist.asGkIconSource()
+    val History: GkIconSource get() = MiuixIcons.Symbol.Recent.asGkIconSource()
+    val Schedule: GkIconSource get() = MiuixIcons.Symbol.Timer.asGkIconSource()
+    val CollapseContent: GkIconSource get() = MiuixIcons.Symbol.ExpandLess.asGkIconSource()
+    val ExpandContent: GkIconSource get() = MiuixIcons.Symbol.ExpandMore1.asGkIconSource()
+    val Sort: GkIconSource get() = MiuixIcons.Symbol.Sort1.asGkIconSource()
+    val Add: GkIconSource get() = MiuixIcons.Symbol.Add.asGkIconSource()
+    val KeyboardArrowRight: GkIconSource get() = MiuixIcons.Symbol.ChevronForward.asGkIconSource()
+    val ContentCopy: GkIconSource get() = MiuixIcons.Symbol.Copy.asGkIconSource()
+    val MoreVert: GkIconSource get() = MiuixIcons.Symbol.More.asGkIconSource()
+    // Baked symbol ImageVector: morphs in GkBackCloseIcon.
+    val ArrowBack: GkIconSource get() = SymbolBack.asGkIconSource()
+    val Android: GkIconSource get() = MiuixIcons.Symbol.Calories.asGkIconSource()
+    val Edit: GkIconSource get() = MiuixIcons.Symbol.Edit.asGkIconSource()
+    val Share: GkIconSource get() = MiuixIcons.Symbol.Share.asGkIconSource()
+    val Delete: GkIconSource get() = MiuixIcons.Symbol.Delete.asGkIconSource()
+    // Baked symbol ImageVector: used by AnimatedMorphIcon.
+    val Close: GkIconSource get() = SymbolClose1.asGkIconSource()
+    val OpenInNew: GkIconSource get() = MiuixIcons.Symbol.OpenWithOtherApp.asGkIconSource()
+    // Kept as ImageVector: miuix navigation APIs require ImageVector.
+    val Settings: GkIconSource get() = SymbolSettings.asGkIconSource()
+    val Home: GkIconSource get() = SymbolHomeScreen.asGkIconSource()
+    val FormatListBulleted: GkIconSource get() = SymbolListView.asGkIconSource()
+    val CalendarMonth: GkIconSource get() = MiuixIcons.Symbol.Months.asGkIconSource()
+    val Apps: GkIconSource get() = SymbolGridView.asGkIconSource()
+    val Info: GkIconSource get() = MiuixIcons.Symbol.Info.asGkIconSource()
+    val Flowchart: GkIconSource get() = MiuixIcons.Symbol.MindMap.asGkIconSource()
+    val ToggleOff: GkIconSource get() = MiuixIcons.Symbol.Pause.asGkIconSource()
+    val ToggleOn: GkIconSource get() = MiuixIcons.Symbol.Play.asGkIconSource()
+    val HelpOutline: GkIconSource get() = MiuixIcons.Symbol.Help.asGkIconSource()
+    val ArrowForward: GkIconSource get() = MiuixIcons.Symbol.Forward.asGkIconSource()
+    val Image: GkIconSource get() = MiuixIcons.Symbol.Image.asGkIconSource()
+    val AddPhotoAlternate: GkIconSource get() = MiuixIcons.Symbol.Photos.asGkIconSource()
+    val WarningAmber: GkIconSource get() = MiuixIcons.Symbol.Report.asGkIconSource()
+    val RocketLaunch: GkIconSource get() = MiuixIcons.Symbol.Promotions.asGkIconSource()
+    val CenterFocusWeak: GkIconSource get() = MiuixIcons.Symbol.Scan.asGkIconSource()
+    val AutoMode: GkIconSource get() = MiuixIcons.Symbol.Ai.asGkIconSource()
+    val BrightnessAuto: GkIconSource get() = MiuixIcons.Symbol.DisplayBrightness.asGkIconSource()
+    val LightMode: GkIconSource get() = MiuixIcons.Symbol.ThemeCategories.asGkIconSource()
+    val DarkMode: GkIconSource get() = MiuixIcons.Symbol.Theme.asGkIconSource()
+    val VerifiedUser: GkIconSource get() = MiuixIcons.Symbol.AuthenticityCheck.asGkIconSource()
+    val Autorenew: GkIconSource get() = MiuixIcons.Symbol.Refresh.asGkIconSource()
+    val UnfoldMore: GkIconSource get() = MiuixIcons.Symbol.ExpandList.asGkIconSource()
+    val ExpandLess: GkIconSource get() = MiuixIcons.Symbol.ExpandLess.asGkIconSource()
+    val ExpandMore: GkIconSource get() = MiuixIcons.Symbol.ExpandMore1.asGkIconSource()
+    val Memory: GkIconSource get() = MiuixIcons.Symbol.MemoryFunction.asGkIconSource()
+    val Notifications: GkIconSource get() = MiuixIcons.Symbol.Notifications.asGkIconSource()
+    val Layers: GkIconSource get() = MiuixIcons.Symbol.Layers.asGkIconSource()
+    // Baked symbol ImageVector: morphs into LockOpenRight.
+    val Lock: GkIconSource get() = SymbolLock.asGkIconSource()
+    val Title: GkIconSource get() = MiuixIcons.Symbol.Rename.asGkIconSource()
+    val TextFields: GkIconSource get() = MiuixIcons.Symbol.Translate.asGkIconSource()
+    val ArrowDownward: GkIconSource get() = MiuixIcons.Symbol.Download.asGkIconSource()
+    val Check: GkIconSource get() = MiuixIcons.Symbol.Ok.asGkIconSource()
 }
 
 /** 跟随明暗主题的默认图标色：优先 LocalContentColor，否则 MIUIX onSurface */

@@ -147,7 +147,7 @@ fun SnapshotSettingsPage() {
                             iconSize = 24.dp,
                             onClickLabel = UiStrings.snapshot_screenshot_settings_open,
                             onClick = throttle { showCaptureScreenshotDialog = true },
-                            imageVector = GkIcons.PageInfo,
+                            imageVector = GkIcons.Tune,
                             contentDescription = UiStrings.snapshot_screenshot_settings,
                         )
                     },

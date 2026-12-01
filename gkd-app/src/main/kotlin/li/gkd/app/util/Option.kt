@@ -1,5 +1,7 @@
 package li.gkd.app.util
 
+import li.gkd.app.ui.component.GkIconSource
+
 import androidx.compose.ui.graphics.vector.ImageVector
 import li.gkd.app.text.UiStrings
 import li.gkd.app.ui.component.GkIcons
@@ -11,7 +13,7 @@ sealed interface Option<T> {
 }
 
 sealed interface OptionIcon {
-    val icon: ImageVector
+    val icon: GkIconSource
 }
 
 /** 下拉菜单里显示的长文案（label 给设置项右侧摘要用，menuLabel 给菜单项用）。 */
@@ -65,7 +67,7 @@ sealed class UpdateTimeOption(
 sealed class DarkThemeOption(
     override val value: Boolean?,
     override val label: String,
-    override val icon: ImageVector
+    override val icon: GkIconSource
 ) : Option<Boolean?>, OptionIcon {
     override val options get() = objects
 

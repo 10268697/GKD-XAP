@@ -1,5 +1,7 @@
 package li.gkd.app.ui.home
 
+import li.gkd.app.ui.component.GkIconSource
+
 import li.gkd.app.ui.component.GkActionButton
 import li.gkd.app.ui.component.GkBottomActionBar
 import li.gkd.app.ui.component.GkPageBottomSpace
@@ -267,7 +269,7 @@ private fun BlockA11yNoticeItem(title: String, text: String) {
 @Composable
 private fun BlockA11yRequirementItem(
     text: String,
-    imageVector: ImageVector,
+    imageVector: GkIconSource,
     onClick: () -> Unit,
     satisfied: Boolean = false,
     onClickLabel: String,

@@ -1,5 +1,7 @@
 package li.gkd.app.service
 
+import li.gkd.app.ui.component.GkIconSource
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -174,7 +176,7 @@ class ButtonService : OverlayWindowService(
     @Composable
     private fun MenuItem(
         label: String,
-        icon: ImageVector,
+        icon: GkIconSource,
         onClick: () -> Unit,
     ) {
         BasicComponent(

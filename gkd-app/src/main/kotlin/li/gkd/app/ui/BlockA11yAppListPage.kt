@@ -1,5 +1,8 @@
 package li.gkd.app.ui
 
+import li.gkd.app.ui.component.GkIconSource
+import li.gkd.app.ui.component.asGkIconSource
+
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedVisibility
@@ -192,7 +195,7 @@ fun BlockA11yAppListPage() {
                                     }
                                 }
                                 GkIconButton(
-                                    imageVector = if (store.blockA11yAppListFollowMatch) GkIcons.Lock else LockOpenRight,
+                                    imageVector = if (store.blockA11yAppListFollowMatch) GkIcons.Lock else LockOpenRight.asGkIconSource(),
                                     animateMorph = true,
                                     contentDescription = if (store.blockA11yAppListFollowMatch) UiStrings.a11y_whitelist_follow_apps else UiStrings.a11y_whitelist_independent,
                                     onClickLabel = UiStrings.mode_switch,

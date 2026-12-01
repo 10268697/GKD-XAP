@@ -21,22 +21,33 @@ fun perfDefaultIconTint(): Color = defaultIconTint()
 
 @Composable
 fun PerfIcon(
+    imageVector: GkIconSource,
+    modifier: Modifier = Modifier,
+    tint: Color = perfDefaultIconTint(),
+    contentDescription: String? = getIconDefaultDesc(imageVector),
+) = GkIcon(
+    imageVector = imageVector,
+    modifier = modifier,
+    tint = tint,
+    contentDescription = contentDescription,
+)
+
+@Composable
+fun PerfIcon(
     imageVector: ImageVector,
     modifier: Modifier = Modifier,
     tint: Color = perfDefaultIconTint(),
     contentDescription: String? = getIconDefaultDesc(imageVector),
-) {
-    MiuixIcon(
-        imageVector = imageVector,
-        modifier = modifier,
-        contentDescription = contentDescription,
-        tint = tint,
-    )
-}
+) = PerfIcon(
+    imageVector = imageVector.asGkIconSource(),
+    modifier = modifier,
+    tint = tint,
+    contentDescription = contentDescription,
+)
 
 @Composable
 fun PerfIconButton(
-    imageVector: ImageVector,
+    imageVector: GkIconSource,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -49,6 +60,25 @@ fun PerfIconButton(
     modifier = modifier,
     enabled = enabled,
     colors = GkIconButtonDefaults.iconButtonColors(contentColor = tint),
+    contentDescription = contentDescription,
+    onClickLabel = onClickLabel,
+)
+
+@Composable
+fun PerfIconButton(
+    imageVector: ImageVector,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    tint: Color = perfDefaultIconTint(),
+    contentDescription: String? = getIconDefaultDesc(imageVector),
+    onClickLabel: String? = null,
+) = PerfIconButton(
+    imageVector = imageVector.asGkIconSource(),
+    onClick = onClick,
+    modifier = modifier,
+    enabled = enabled,
+    tint = tint,
     contentDescription = contentDescription,
     onClickLabel = onClickLabel,
 )
@@ -146,5 +176,5 @@ object PerfIcon {
     val ArrowDownward get() = GkIcons.ArrowDownward
     val Check get() = GkIcons.Check
     val Update get() = GkIcons.Autorenew
-    val PageInfo get() = GkIcons.PageInfo
+    val Tune get() = GkIcons.Tune
 }

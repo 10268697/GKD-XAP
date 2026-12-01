@@ -17,7 +17,8 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.basic.ArrowRight
+import top.yukonga.miuix.kmp.icon.symbol.ChevronForward
+import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /** Keep native text insets without adding 32dp around a 48dp control. */
@@ -56,7 +57,7 @@ internal fun GkPreferenceRow(
 internal fun GkPreferenceArrow() {
     val layoutDirection = LocalLayoutDirection.current
     Image(
-        imageVector = MiuixIcons.Basic.ArrowRight,
+        painter = rememberSymbolPainter(MiuixIcons.Symbol.ChevronForward),
         contentDescription = null,
         colorFilter = ColorFilter.tint(MiuixTheme.colorScheme.onSurfaceVariantActions),
         modifier = Modifier.size(width = 10.dp, height = 16.dp).graphicsLayer {

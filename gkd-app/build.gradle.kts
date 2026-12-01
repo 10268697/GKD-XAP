@@ -29,8 +29,8 @@ android {
     namespace = "li.gkd.app"
     defaultConfig {
         applicationId = "li.songe.gkdxap"
-        versionCode = 164
-        versionName = "1.5.13"
+        versionCode = 165
+        versionName = "1.6.0-beta"
 
         // 仅对 src/androidTest 生效：这个值只会写进 test APK 的 <instrumentation> 标签，
         // 不会出现在 app APK 的 manifest 里，也不参与 assembleGkdRelease。
@@ -264,7 +264,7 @@ dependencies {
     // MIUIX：界面组件、主题和导航。
     implementation(libs.miuix.ui)
     implementation(libs.miuix.preference)
-    implementation(libs.miuix.icons)
+    implementation(libs.miuix.icons.symbol)
     implementation(libs.miuix.blur)
     implementation(libs.miuix.nav)
     implementation(libs.miuix.material)

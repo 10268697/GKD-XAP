@@ -1,5 +1,7 @@
 package li.gkd.app.ui.component
 
+import li.gkd.app.ui.component.GkIconSource
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -38,7 +40,7 @@ private const val elevationDurationMillis = 50
 fun GkAnimatedFloatingActionButton(
     visible: Boolean,
     onClick: () -> Unit,
-    imageVector: ImageVector,
+    imageVector: GkIconSource,
     modifier: Modifier = Modifier,
     onClickLabel: String? = null,
     contentDescription: String? = getIconDefaultDesc(imageVector),
@@ -76,7 +78,7 @@ fun GkAnimatedFloatingActionButton(
 @Composable
 private fun LiquidGlassFab(
     onClick: () -> Unit,
-    imageVector: ImageVector,
+    imageVector: GkIconSource,
     enabled: Boolean,
     modifier: Modifier = Modifier,
     onClickLabel: String? = null,

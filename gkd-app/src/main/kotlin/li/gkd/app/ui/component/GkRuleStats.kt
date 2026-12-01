@@ -1,5 +1,7 @@
 package li.gkd.app.ui.component
 
+import li.gkd.app.ui.component.GkIconSource
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -45,7 +47,7 @@ fun GkRuleStats(
     emptyText: String = UiStrings.rules_empty,
 ) {
     val entries = buildList {
-        stats.globalGroups?.takeIf { it > 0 || stats.showZeroCounts }?.let { add(SportsBasketball to it.toString()) }
+        stats.globalGroups?.takeIf { it > 0 || stats.showZeroCounts }?.let { add(SportsBasketball.asGkIconSource() to it.toString()) }
         stats.apps?.takeIf { it > 0 || stats.showZeroCounts }?.let { add(GkIcons.Android to it.toString()) }
         stats.appGroups?.takeIf { it > 0 || stats.showZeroCounts }?.let { add(GkIcons.FlashOn to (stats.enabledAppGroups?.let { enabled -> "$enabled/$it" } ?: it.toString())) }
     }

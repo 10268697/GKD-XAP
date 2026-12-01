@@ -1,5 +1,7 @@
 package li.gkd.app.ui.component
 
+import li.gkd.app.ui.component.GkIconSource
+
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -20,7 +22,7 @@ fun GkSizedIconButton(
     size: Dp,
     iconSize: Dp,
     onClickLabel: String? = null,
-    imageVector: ImageVector,
+    imageVector: GkIconSource,
     contentDescription: String? = null,
     tint: Color = LocalContentColor.current,
     enabled: Boolean = true,
