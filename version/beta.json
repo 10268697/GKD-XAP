@@ -3,7 +3,7 @@
   "versionName": "1.6.0-beta",
   "changelog": "v1.6.0-beta\n\n本版是图标库换代测试版，把 miuix 从 0.9.5-rc02 升到 rc03，界面图标全部换成新的 symbol 体系，功能与 v1.5.13 一致，适合想尝鲜的用户覆盖安装。\n- 变更：miuix 升级至 0.9.5-rc03：旧 miuix-icons 模块移除，内置组件与业务图标统一换成 miuix-icons-symbol 的可变符号图标\n- 变更：底部导航、顶栏、工具栏、设置项等全部图标改为 symbol 轮廓，线条略细、圆角更统一；导航与图标切换动画用离线烘焙的静态轮廓保持兼容\n- 修复：订阅页顶部暂停开关图标由「信封」改为播放/暂停键；订阅设置、触发提示、HTTP 服务、截屏快照改为调节滑块图标\n- 注意：这是 pre-release 测试版，正式通道仍是 v1.5.13；如有图标显示异常请反馈，可覆盖回退到正式版\n",
   "downloadUrl": "https://github.com/10268697/GKD-XAP/releases/download/v1.6.0-beta/GKD-XAP-v1.6.0-beta.apk",
-  "fileSize": 0,
+  "fileSize": 6012102,
   "versionLogs": [
     {
       "name": "1.6.0-beta",
@@ -196,5 +196,5 @@
       "desc": "- 全量 MIUIX 界面（顶栏模糊、悬浮底栏、液态玻璃 FAB）\n- 预测式返回开关；动态取色默认关闭\n- 订阅添加/修改/刷新时显示加载进度\n- 触发提示支持流体云 / 灵动岛实时通知，并可自定义存在时间"
     }
   ],
-  "sha256": null
+  "sha256": "040f02affcf3399ac26934bbd66e0f337d3470ea6ff5740fdd49e5bf49b4f242"
 }
