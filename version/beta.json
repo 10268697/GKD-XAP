@@ -3,7 +3,7 @@
   "versionName": "1.6.1-beta",
   "changelog": "v1.6.1-beta\n\n这是 v1.6.0-beta 的修复版，只修一个界面问题，其它与 v1.6.0-beta 一致，可以直接覆盖安装。\n- 修复：应用列表等页面向下滚动后，顶栏的排序、白名单按钮会出现明显偏大的玻璃底色块，看起来像按钮突然变大。现在顶栏图标按钮统一为透明底，与搜索按钮一致，滚动时不再有底色块\n- 注意：这仍是 pre-release 测试版，正式通道是 v1.5.13；如有其它图标或界面问题请反馈，可覆盖回退到正式版\n",
   "downloadUrl": "https://github.com/10268697/GKD-XAP/releases/download/v1.6.1-beta/GKD-XAP-v1.6.1-beta.apk",
-  "fileSize": 0,
+  "fileSize": 6010662,
   "versionLogs": [
     {
       "name": "1.6.1-beta",
@@ -201,5 +201,5 @@
       "desc": "- 全量 MIUIX 界面（顶栏模糊、悬浮底栏、液态玻璃 FAB）\n- 预测式返回开关；动态取色默认关闭\n- 订阅添加/修改/刷新时显示加载进度\n- 触发提示支持流体云 / 灵动岛实时通知，并可自定义存在时间"
     }
   ],
-  "sha256": null
+  "sha256": "d3d77ef77ccd6063c6a285f63b2bb80fe632064c875b9eb527058edb351cf79b"
 }
