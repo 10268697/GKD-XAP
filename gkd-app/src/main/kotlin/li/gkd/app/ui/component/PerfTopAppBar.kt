@@ -2,11 +2,9 @@ package li.gkd.app.ui.component
 
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
-import li.gkd.app.ui.share.LocalGkGlassTopBar
 import li.gkd.app.ui.share.LocalLayerBackdrop
 import li.gkd.app.ui.share.LocalMiuixBlurActive
 import top.yukonga.miuix.kmp.basic.ScrollBehavior
@@ -50,22 +48,20 @@ fun PerfTopAppBar(
         largeTitleColor == MiuixTheme.colorScheme.onSurface &&
         subtitleColor == MiuixTheme.colorScheme.onSurfaceVariantSummary
     if (glassBar) {
-        CompositionLocalProvider(LocalGkGlassTopBar provides true) {
-            GlassTopAppBar(
-                title = titleText,
-                modifier = modifier,
-                // 模糊交给外层 textureBlur（壳层已开），这里只取渐进色带与玻璃按钮材质。
-                expandable = true,
-                backdrop = null,
-                largeTitle = titleText,
-                subtitle = subtitle,
-                scrollBehavior = if (canScroll) miuixScrollBehavior else null,
-                navigationIcon = navigationIcon,
-                actions = actions,
-                bottomContent = bottomContent,
-                defaultWindowInsetsPadding = true,
-            )
-        }
+        GlassTopAppBar(
+            title = titleText,
+            modifier = modifier,
+            // 模糊交给外层 textureBlur（壳层已开），这里只取渐进色带。
+            expandable = true,
+            backdrop = null,
+            largeTitle = titleText,
+            subtitle = subtitle,
+            scrollBehavior = if (canScroll) miuixScrollBehavior else null,
+            navigationIcon = navigationIcon,
+            actions = actions,
+            bottomContent = bottomContent,
+            defaultWindowInsetsPadding = true,
+        )
         return
     }
     TopAppBar(

@@ -1,10 +1,15 @@
 {
-  "versionCode": 165,
-  "versionName": "1.6.0-beta",
-  "changelog": "v1.6.0-beta\n\n本版是图标库换代测试版，把 miuix 从 0.9.5-rc02 升到 rc03，界面图标全部换成新的 symbol 体系，功能与 v1.5.13 一致，适合想尝鲜的用户覆盖安装。\n- 变更：miuix 升级至 0.9.5-rc03：旧 miuix-icons 模块移除，内置组件与业务图标统一换成 miuix-icons-symbol 的可变符号图标\n- 变更：底部导航、顶栏、工具栏、设置项等全部图标改为 symbol 轮廓，线条略细、圆角更统一；导航与图标切换动画用离线烘焙的静态轮廓保持兼容\n- 修复：订阅页顶部暂停开关图标由「信封」改为播放/暂停键；订阅设置、触发提示、HTTP 服务、截屏快照改为调节滑块图标\n- 注意：这是 pre-release 测试版，正式通道仍是 v1.5.13；如有图标显示异常请反馈，可覆盖回退到正式版\n",
-  "downloadUrl": "https://github.com/10268697/GKD-XAP/releases/download/v1.6.0-beta/GKD-XAP-v1.6.0-beta.apk",
+  "versionCode": 166,
+  "versionName": "1.6.1-beta",
+  "changelog": "v1.6.1-beta\n\n这是 v1.6.0-beta 的修复版，只修一个界面问题，其它与 v1.6.0-beta 一致，可以直接覆盖安装。\n- 修复：应用列表等页面向下滚动后，顶栏的排序、白名单按钮会出现明显偏大的玻璃底色块，看起来像按钮突然变大。现在顶栏图标按钮统一为透明底，与搜索按钮一致，滚动时不再有底色块\n- 注意：这仍是 pre-release 测试版，正式通道是 v1.5.13；如有其它图标或界面问题请反馈，可覆盖回退到正式版\n",
+  "downloadUrl": "https://github.com/10268697/GKD-XAP/releases/download/v1.6.1-beta/GKD-XAP-v1.6.1-beta.apk",
   "fileSize": 0,
   "versionLogs": [
+    {
+      "name": "1.6.1-beta",
+      "code": 166,
+      "desc": "这是 v1.6.0-beta 的修复版，只修一个界面问题，其它与 v1.6.0-beta 一致，可以直接覆盖安装。\n- 修复：应用列表等页面向下滚动后，顶栏的排序、白名单按钮会出现明显偏大的玻璃底色块，看起来像按钮突然变大。现在顶栏图标按钮统一为透明底，与搜索按钮一致，滚动时不再有底色块\n- 注意：这仍是 pre-release 测试版，正式通道是 v1.5.13；如有其它图标或界面问题请反馈，可覆盖回退到正式版\n"
+    },
     {
       "name": "1.6.0-beta",
       "code": 165,

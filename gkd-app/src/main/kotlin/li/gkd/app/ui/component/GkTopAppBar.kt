@@ -2,11 +2,9 @@ package li.gkd.app.ui.component
 
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
-import li.gkd.app.ui.share.LocalGkGlassTopBar
 import li.gkd.app.ui.share.LocalLayerBackdrop
 import li.gkd.app.ui.share.LocalMiuixBlurActive
 import top.yukonga.miuix.kmp.basic.ScrollBehavior
@@ -59,23 +57,21 @@ fun GkTopAppBar(
         largeTitleColor == MiuixTheme.colorScheme.onSurface &&
         subtitleColor == MiuixTheme.colorScheme.onSurfaceVariantSummary
     if (glassBar) {
-        CompositionLocalProvider(LocalGkGlassTopBar provides true) {
-            GlassTopAppBar(
-                title = titleText,
-                modifier = modifier,
-                // backdrop 传 null：模糊仍由外层壳的 textureBlur 负责，避免同一块顶栏被
-                // 采样两次；这里只取它的渐进色带（bandBrush）与玻璃按钮材质。
-                expandable = true,
-                backdrop = null,
-                largeTitle = titleText,
-                subtitle = subtitle,
-                scrollBehavior = if (canScroll) scrollBehavior else null,
-                navigationIcon = navigationIcon,
-                actions = actions,
-                bottomContent = bottomContent,
-                defaultWindowInsetsPadding = true,
-            )
-        }
+        GlassTopAppBar(
+            title = titleText,
+            modifier = modifier,
+            // backdrop 传 null：模糊仍由外层壳的 textureBlur 负责，避免同一块顶栏被
+            // 采样两次；这里只取它的渐进色带（bandBrush）。
+            expandable = true,
+            backdrop = null,
+            largeTitle = titleText,
+            subtitle = subtitle,
+            scrollBehavior = if (canScroll) scrollBehavior else null,
+            navigationIcon = navigationIcon,
+            actions = actions,
+            bottomContent = bottomContent,
+            defaultWindowInsetsPadding = true,
+        )
         return
     }
     if (small) {
