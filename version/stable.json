@@ -3,7 +3,7 @@
   "versionName": "1.6.4-beta",
   "changelog": "v1.6.4-beta\n\n这是 v1.6.3-beta 的修复版，只修两个界面问题，其它与 v1.6.3-beta 一致，可以直接覆盖安装。\n- 修复：从应用列表点进应用配置页后输入法仍然弹出。搜索框的延迟自动聚焦现在会检查页面是否还在最上层，页面被盖住时不再抢焦点，键盘不会跟到详情页\n- 修复：AI 服务商的 API Key 与请求头取值按钮改用「闭眼 / 睁眼」图标：显示时是闭眼（点击隐藏），隐藏时是睁眼（点击显示），与点击行为一致\n- 注意：这仍是 pre-release 测试版，正式通道是 v1.5.13；如有界面问题请反馈，可覆盖回退到正式版\n",
   "downloadUrl": "https://github.com/10268697/GKD-XAP/releases/download/v1.6.4-beta/GKD-XAP-v1.6.4-beta.apk",
-  "fileSize": 0,
+  "fileSize": 6030194,
   "versionLogs": [
     {
       "name": "1.6.4-beta",
@@ -216,5 +216,5 @@
       "desc": "- 全量 MIUIX 界面（顶栏模糊、悬浮底栏、液态玻璃 FAB）\n- 预测式返回开关；动态取色默认关闭\n- 订阅添加/修改/刷新时显示加载进度\n- 触发提示支持流体云 / 灵动岛实时通知，并可自定义存在时间"
     }
   ],
-  "sha256": null
+  "sha256": "50359aa54eaf93fc50fc0ac72bf4ced2aece4464d848b8d4e824d292776d2083"
 }
