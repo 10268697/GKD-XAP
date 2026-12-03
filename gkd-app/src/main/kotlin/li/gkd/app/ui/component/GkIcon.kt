@@ -25,6 +25,8 @@ import top.yukonga.miuix.kmp.icon.symbol.Filter
 import top.yukonga.miuix.kmp.icon.symbol.Forward
 import top.yukonga.miuix.kmp.icon.symbol.GridView
 import top.yukonga.miuix.kmp.icon.symbol.Help
+import top.yukonga.miuix.kmp.icon.symbol.Hide
+import top.yukonga.miuix.kmp.icon.symbol.EyeProtection
 import top.yukonga.miuix.kmp.icon.symbol.HomeScreen
 import top.yukonga.miuix.kmp.icon.symbol.Image
 import top.yukonga.miuix.kmp.icon.symbol.Info
@@ -334,6 +336,9 @@ object GkIcons {
     val Flowchart: GkIconSource get() = MiuixIcons.Symbol.MindMap.asGkIconSource()
     val ToggleOff: GkIconSource get() = MiuixIcons.Symbol.Pause.asGkIconSource()
     val ToggleOn: GkIconSource get() = MiuixIcons.Symbol.Play.asGkIconSource()
+    // 密码可见性：Hide 表示"点击后隐藏"，EyeProtection 表示"点击后显示"。
+    val Hide: GkIconSource get() = MiuixIcons.Symbol.Hide.asGkIconSource()
+    val EyeProtection: GkIconSource get() = MiuixIcons.Symbol.EyeProtection.asGkIconSource()
     val HelpOutline: GkIconSource get() = MiuixIcons.Symbol.Help.asGkIconSource()
     val ArrowForward: GkIconSource get() = MiuixIcons.Symbol.Forward.asGkIconSource()
     val Image: GkIconSource get() = MiuixIcons.Symbol.Image.asGkIconSource()

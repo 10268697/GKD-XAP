@@ -7,10 +7,12 @@ import li.gkd.app.feature.subscription.CategoryEditorRoute
 import li.gkd.app.feature.subscription.RuleExcludeEditorPage
 import li.gkd.app.feature.subscription.RuleExcludeEditorRoute
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalFocusManager
+import li.gkd.app.ui.component.LocalActiveRoute
 import kotlin.reflect.KClass
 import top.yukonga.miuix.kmp.nav.core.NavKey
 import top.yukonga.miuix.kmp.nav.core.NavDisplay
@@ -163,11 +165,13 @@ fun MainNavigation() {
         }
         onDispose { }
     }
-    NavDisplay(
-        backStack = mainVm.backStack,
-        onBack = mainVm::popPage,
-        transition = NavTransitions.MiuixDefault,
-    ) {
-        mainRoutes()
+    CompositionLocalProvider(LocalActiveRoute provides { mainVm.topRoute }) {
+        NavDisplay(
+            backStack = mainVm.backStack,
+            onBack = mainVm::popPage,
+            transition = NavTransitions.MiuixDefault,
+        ) {
+            mainRoutes()
+        }
     }
 }

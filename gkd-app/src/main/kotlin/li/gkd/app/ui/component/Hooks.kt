@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
@@ -66,14 +67,29 @@ fun useSubsGroup(
     }
 }
 
+/**
+ * Reads the current navigation top route. MainNavigation provides this so a delayed auto-focus can
+ * tell whether its page is still on top: covered pages stay composed, so a 300ms-delayed request
+ * would otherwise fire after navigating away and pull the keyboard back onto the new page.
+ */
+val LocalActiveRoute = staticCompositionLocalOf<() -> Any?> { { null } }
+
 @Composable
 fun Modifier.autoFocus(immediateFocus: Boolean = false): Modifier {
     val focusRequester = remember { FocusRequester() }
+    val readActiveRoute = LocalActiveRoute.current
+    // Captured once when this field first composes, i.e. the route that asked for the focus.
+    // No key: a fresh `provides { ... }` lambda on every recomposition must not reset it.
+    val ownerRoute = remember { readActiveRoute() }
     LaunchedEffect(null) {
         if (!immediateFocus) {
             delay(DefaultDurationMillis.toLong())
         }
-        focusRequester.requestFocus()
+        // Page navigated away while we waited (typically: search field expanded, then an app
+        // tapped): do not steal focus back to the hidden page.
+        if (readActiveRoute() == ownerRoute) {
+            focusRequester.requestFocus()
+        }
     }
     return focusRequester(focusRequester)
 }
