@@ -3,7 +3,7 @@
   "versionName": "1.6.3-beta",
   "changelog": "v1.6.3-beta\n\n本版把全部 21 处 TextField 迁移到 Compose state API，消除废弃警告；界面与功能与 v1.6.2-beta 一致，可以直接覆盖安装。\n- 变更：TextField 全量迁到 state-based API；密码字段改用安全输入组件，支持明文/掩码切换\n- 修复：快速输入时外部状态回写覆盖新输入字符导致丢字；中文 IME 与光标位置保持更稳定\n- 注意：这仍是 pre-release 测试版，正式通道是 v1.5.13；如有界面问题请反馈，可覆盖回退到正式版\n",
   "downloadUrl": "https://github.com/10268697/GKD-XAP/releases/download/v1.6.3-beta/GKD-XAP-v1.6.3-beta.apk",
-  "fileSize": 0,
+  "fileSize": 6025346,
   "versionLogs": [
     {
       "name": "1.6.3-beta",
@@ -211,5 +211,5 @@
       "desc": "- 全量 MIUIX 界面（顶栏模糊、悬浮底栏、液态玻璃 FAB）\n- 预测式返回开关；动态取色默认关闭\n- 订阅添加/修改/刷新时显示加载进度\n- 触发提示支持流体云 / 灵动岛实时通知，并可自定义存在时间"
     }
   ],
-  "sha256": null
+  "sha256": "b08bf20412b888cd75fbc949615fb3059884c693f57f63ad2b869cceebaf1ffe"
 }
