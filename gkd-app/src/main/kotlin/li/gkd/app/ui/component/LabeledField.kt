@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
@@ -36,12 +37,11 @@ fun LabeledField(
         )
         Spacer(modifier = Modifier.height(4.dp))
         TextField(
-            value = value,
-            onValueChange = onValueChange,
+            state = rememberSyncedTextFieldState(value, onValueChange),
             modifier = Modifier.fillMaxWidth(),
             label = placeholder,
             useLabelAsPlaceholder = true,
-            singleLine = true,
+            lineLimits = TextFieldLineLimits.SingleLine,
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
         )
     }

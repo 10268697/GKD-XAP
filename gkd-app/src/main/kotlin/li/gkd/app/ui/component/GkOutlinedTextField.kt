@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldDecorator
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.runtime.Composable
@@ -27,7 +28,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
@@ -65,6 +65,9 @@ internal fun GkFormTextField(
     supportingText: @Composable (() -> Unit)? = null,
 ) {
     val colors = MiuixTheme.colorScheme
+    val state = rememberSyncedTextFieldState(value, onValueChange)
+    val lineLimits = rememberLineLimits(singleLine, minLines, maxLines)
+    val keyboardAction = remember(keyboardActions) { keyboardActions.toKeyboardActionHandler() }
     GkTextFieldSelection {
         Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             if (label != null) {
@@ -84,8 +87,7 @@ internal fun GkFormTextField(
             }
             Box {
                 TextField(
-                    value = value,
-                    onValueChange = onValueChange,
+                    state = state,
                     modifier = Modifier
                         .fillMaxWidth()
                         .semantics {
@@ -107,10 +109,8 @@ internal fun GkFormTextField(
                         borderColor = if (isError) colors.error else colors.primary,
                     ),
                     keyboardOptions = keyboardOptions,
-                    keyboardActions = keyboardActions,
-                    singleLine = singleLine,
-                    maxLines = maxLines,
-                    minLines = minLines,
+                    onKeyboardAction = keyboardAction,
+                    lineLimits = lineLimits,
                 )
                 if (isError) {
                     // Native Miuix only outlines a focused field. Draw validation above its
@@ -182,13 +182,13 @@ fun GkOutlinedTextField(
         isError -> scheme.error
         else -> colors.labelColor
     }
-    val transformedText = remember(value, visualTransformation) {
-        visualTransformation.filter(AnnotatedString(value)).text
-    }
+    val state = rememberSyncedTextFieldState(value, onValueChange)
+    val lineLimits = rememberLineLimits(singleLine, minLines, maxLines)
+    val keyboardAction = remember(keyboardActions) { keyboardActions.toKeyboardActionHandler() }
+    val outputTransformation = remember(visualTransformation) { visualTransformation.toOutputTransformation() }
     GkTextFieldSelection {
         BasicTextField(
-            value = value,
-            onValueChange = onValueChange,
+            state = state,
             modifier = modifier.semantics { if (isError) error(UiStrings.error_label) },
             enabled = enabled,
             readOnly = readOnly,
@@ -196,14 +196,12 @@ fun GkOutlinedTextField(
                 color = if (enabled) textStyle.color.takeOrElse { contentColor } else contentColor,
             ),
             cursorBrush = SolidColor(accentColor),
-            visualTransformation = visualTransformation,
+            outputTransformation = outputTransformation,
             keyboardOptions = keyboardOptions,
-            keyboardActions = keyboardActions,
-            singleLine = singleLine,
-            maxLines = maxLines,
-            minLines = minLines,
+            onKeyboardAction = keyboardAction,
+            lineLimits = lineLimits,
             interactionSource = interactions,
-            decorationBox = { innerTextField ->
+            decorator = TextFieldDecorator { innerTextField ->
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     if (label != null) {
                         CompositionLocalProvider(LocalContentColor provides secondaryContentColor) {
@@ -230,7 +228,7 @@ fun GkOutlinedTextField(
                             leadingIcon?.invoke()
                             prefix?.invoke()
                             Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.TopStart) {
-                                if (transformedText.isEmpty() && placeholder != null) {
+                                if (state.text.isEmpty() && placeholder != null) {
                                     placeholder()
                                 }
                                 innerTextField()

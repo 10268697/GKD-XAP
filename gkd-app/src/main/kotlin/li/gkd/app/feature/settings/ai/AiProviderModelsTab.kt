@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,6 +45,7 @@ import li.gkd.app.ui.component.GkPageBottomSpace
 import li.gkd.app.ui.component.GkSizedIconButton
 import li.gkd.app.ui.component.GkTextSwitch
 import li.gkd.app.ui.component.PreferenceGroup
+import li.gkd.app.ui.component.rememberSyncedTextFieldState
 import li.gkd.app.util.AiRuleGenerator
 import li.gkd.app.util.TimeUtils.throttle
 import li.gkd.app.util.ToastUtils.toast
@@ -166,8 +168,7 @@ fun AiProviderModelsTab(provider: AiConfig) {
 
             item(key = "search") {
                 TextField(
-                    value = query,
-                    onValueChange = {
+                    state = rememberSyncedTextFieldState(query) {
                         if (query != it) selected = emptySet()
                         query = it
                     },
@@ -176,7 +177,7 @@ fun AiProviderModelsTab(provider: AiConfig) {
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                     label = "搜索模型",
                     useLabelAsPlaceholder = true,
-                    singleLine = true,
+                    lineLimits = TextFieldLineLimits.SingleLine,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                 )
             }
@@ -430,33 +431,30 @@ private fun ModelEditDialog(
             Column {
                 FieldLabel("显示名称")
                 TextField(
-                    value = displayName,
-                    onValueChange = { displayName = it },
+                    state = rememberSyncedTextFieldState(displayName) { displayName = it },
                     modifier = Modifier.fillMaxWidth(),
                     label = "显示名称",
                     useLabelAsPlaceholder = true,
-                    singleLine = true,
+                    lineLimits = TextFieldLineLimits.SingleLine,
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 FieldLabel("Model ID")
                 TextField(
-                    value = modelId,
-                    onValueChange = { modelId = it },
+                    state = rememberSyncedTextFieldState(modelId) { modelId = it },
                     modifier = Modifier.fillMaxWidth(),
                     label = "Model ID",
                     useLabelAsPlaceholder = true,
-                    singleLine = true,
+                    lineLimits = TextFieldLineLimits.SingleLine,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 FieldLabel("上下文长度（tokens，可留空）")
                 TextField(
-                    value = contextWindow,
-                    onValueChange = { contextWindow = it },
+                    state = rememberSyncedTextFieldState(contextWindow) { contextWindow = it },
                     modifier = Modifier.fillMaxWidth(),
                     label = "上下文长度（tokens，可留空）",
                     useLabelAsPlaceholder = true,
-                    singleLine = true,
+                    lineLimits = TextFieldLineLimits.SingleLine,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 )
                 contextError?.let {

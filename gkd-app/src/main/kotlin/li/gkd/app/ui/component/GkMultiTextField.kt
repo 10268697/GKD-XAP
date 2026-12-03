@@ -9,8 +9,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldDecorator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
@@ -45,11 +47,12 @@ fun GkMultiTextField(
                 textAlign = androidx.compose.ui.text.style.TextAlign.End,
                 color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
         }
+        val state = rememberSyncedTextFieldState(text, onTextChange)
+        val outputTransformation = remember(visualTransformation) { visualTransformation.toOutputTransformation() }
         GkTextFieldSelection {
             // Full-page editors need top-aligned, internally scrolling text, not form-field chrome.
             BasicTextField(
-                value = text,
-                onValueChange = onTextChange,
+                state = state,
                 modifier = Modifier
                     .autoFocus(immediateFocus = immediateFocus)
                     .weight(1f)
@@ -60,13 +63,13 @@ fun GkMultiTextField(
                     },
                 textStyle = MiuixTheme.textStyles.body1.copy(color = MiuixTheme.colorScheme.onSurface),
                 cursorBrush = SolidColor(MiuixTheme.colorScheme.primary),
-                visualTransformation = visualTransformation,
-                decorationBox = { innerTextField ->
+                outputTransformation = outputTransformation,
+                decorator = TextFieldDecorator { innerTextField ->
                     Box(
                         modifier = Modifier.fillMaxSize().padding(GkUi.ContentPadding),
                         contentAlignment = Alignment.TopStart,
                     ) {
-                        if (text.isEmpty() && placeholderText != null) {
+                        if (state.text.isEmpty() && placeholderText != null) {
                             Text(
                                 text = placeholderText,
                                 style = MiuixTheme.textStyles.body1,

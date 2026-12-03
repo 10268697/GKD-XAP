@@ -75,6 +75,7 @@ import li.gkd.app.ui.component.TextListDialog
 import li.gkd.app.ui.component.TextMenu
 import li.gkd.app.ui.component.TextSwitch
 import li.gkd.app.ui.component.autoFocus
+import li.gkd.app.ui.component.rememberSyncedTextFieldState
 import li.gkd.app.ui.component.useScrollBehaviorState
 import li.gkd.app.ui.share.launchUi
 import li.gkd.app.ui.share.launchUiAction
@@ -377,8 +378,7 @@ fun useSettingsPage(): ScaffoldExt {
                         text = {
                             Column(modifier = Modifier.fillMaxWidth()) {
                                 TextField(
-                                    value = value,
-                                    onValueChange = { newValue ->
+                                    state = rememberSyncedTextFieldState(value) { newValue ->
                                         value = newValue.filter(Char::isDigit).take(3)
                                     },
                                     label = "秒数（${ActionTipNotif.MIN_DURATION_SEC}-${ActionTipNotif.MAX_DURATION_SEC}）",

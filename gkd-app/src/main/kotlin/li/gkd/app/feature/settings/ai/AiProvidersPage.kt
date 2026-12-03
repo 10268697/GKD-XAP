@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -39,6 +40,7 @@ import li.gkd.app.ui.component.GkIcons
 import li.gkd.app.ui.component.GkPageBottomSpace
 import li.gkd.app.ui.component.GkPageScaffold
 import li.gkd.app.ui.component.GkSizedIconButton
+import li.gkd.app.ui.component.rememberSyncedTextFieldState
 import li.gkd.app.util.AiProtocolOption
 import li.gkd.app.util.TimeUtils.throttle
 import li.gkd.app.util.ToastUtils.toast
@@ -122,14 +124,13 @@ fun AiProvidersPage() {
                 item(key = "list") {
                     AiSection(title = "已配置 ${providers.size} 个") {
                         TextField(
-                            value = query,
-                            onValueChange = { query = it },
+                            state = rememberSyncedTextFieldState(query) { query = it },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(horizontal = 16.dp, vertical = 12.dp),
                             label = "搜索名称 / 地址 / 模型",
                             useLabelAsPlaceholder = true,
-                            singleLine = true,
+                            lineLimits = TextFieldLineLimits.SingleLine,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                         )
                         if (filtered.isEmpty()) {

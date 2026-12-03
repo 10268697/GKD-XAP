@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -50,6 +51,7 @@ import li.gkd.app.ui.component.PreferenceGroup
 import li.gkd.app.ui.component.SettingItem
 import li.gkd.app.ui.component.TextSwitch
 import li.gkd.app.ui.component.autoFocus
+import li.gkd.app.ui.component.rememberSyncedTextFieldState
 import li.gkd.app.ui.share.launchUi
 import li.gkd.app.ui.share.launchUiAction
 import li.gkd.app.ui.style.GkProvideTextStyle
@@ -410,11 +412,12 @@ private fun EditHttpPortDialog(
         text = {
             Column(modifier = Modifier.fillMaxWidth()) {
                 TextField(
-                    value = value,
-                    onValueChange = { value = it.filter(Char::isDigit).take(5) },
+                    state = rememberSyncedTextFieldState(value) {
+                        value = it.filter(Char::isDigit).take(5)
+                    },
                     label = UiStrings.http_port_input_hint,
                     useLabelAsPlaceholder = true,
-                    singleLine = true,
+                    lineLimits = TextFieldLineLimits.SingleLine,
                     modifier = Modifier
                         .fillMaxWidth()
                         .autoFocus(),

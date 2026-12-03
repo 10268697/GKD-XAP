@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -32,8 +33,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -48,9 +47,11 @@ import li.gkd.app.ui.component.GkIconButton
 import li.gkd.app.ui.component.GkIcons
 import li.gkd.app.ui.component.GkPageBottomSpace
 import li.gkd.app.ui.component.GkPageScaffold
+import li.gkd.app.ui.component.GkSecureTextField
 import li.gkd.app.ui.component.GkSizedIconButton
 import li.gkd.app.ui.component.GkTextSwitch
 import li.gkd.app.ui.component.LabeledField
+import li.gkd.app.ui.component.rememberSyncedTextFieldState
 import li.gkd.app.ui.component.PreferenceGroup
 import li.gkd.app.ui.component.TextSearchListDialog
 import li.gkd.app.util.AiProtocolOption
@@ -219,40 +220,38 @@ private fun AiProviderConfigTab(
                 Column(modifier = Modifier.padding(16.dp)) {
                     FieldLabel("名称")
                     TextField(
-                        value = draft.name,
-                        onValueChange = { v -> update { it.copy(name = v) } },
+                        state = rememberSyncedTextFieldState(draft.name) { v ->
+                            update { it.copy(name = v) }
+                        },
                         modifier = Modifier.fillMaxWidth(),
                         label = "例如 DeepSeek 官方",
                         useLabelAsPlaceholder = true,
-                        singleLine = true,
+                        lineLimits = TextFieldLineLimits.SingleLine,
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     FieldLabel("Base URL")
                     TextField(
-                        value = draft.apiUrl,
-                        onValueChange = { v -> update { it.copy(apiUrl = v) } },
+                        state = rememberSyncedTextFieldState(draft.apiUrl) { v ->
+                            update { it.copy(apiUrl = v) }
+                        },
                         modifier = Modifier.fillMaxWidth(),
                         label = protocolOption.placeholder,
                         useLabelAsPlaceholder = true,
-                        singleLine = true,
+                        lineLimits = TextFieldLineLimits.SingleLine,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     FieldLabel("API Key")
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        TextField(
-                            value = draft.apiKey,
-                            onValueChange = { v -> update { it.copy(apiKey = v) } },
-                            modifier = Modifier.weight(1f),
+                        GkSecureTextField(
+                            state = rememberSyncedTextFieldState(
+                                value = draft.apiKey,
+                                onValueChange = { v -> update { it.copy(apiKey = v) } },
+                            ),
                             label = "请输入 API Key",
-                            useLabelAsPlaceholder = true,
-                            singleLine = true,
+                            modifier = Modifier.weight(1f),
+                            passwordVisible = apiKeyVisible,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                            visualTransformation = if (apiKeyVisible) {
-                                VisualTransformation.None
-                            } else {
-                                PasswordVisualTransformation()
-                            },
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         GkSizedIconButton(
@@ -268,12 +267,13 @@ private fun AiProviderConfigTab(
                         Spacer(modifier = Modifier.height(12.dp))
                         FieldLabel("anthropic-version")
                         TextField(
-                            value = draft.anthropicVersion,
-                            onValueChange = { v -> update { it.copy(anthropicVersion = v) } },
+                            state = rememberSyncedTextFieldState(draft.anthropicVersion) { v ->
+                                update { it.copy(anthropicVersion = v) }
+                            },
                             modifier = Modifier.fillMaxWidth(),
                             label = AiConfig.DEFAULT_ANTHROPIC_VERSION,
                             useLabelAsPlaceholder = true,
-                            singleLine = true,
+                            lineLimits = TextFieldLineLimits.SingleLine,
                         )
                     }
                 }
@@ -398,11 +398,11 @@ private fun AiProviderConfigTab(
                 Column(modifier = Modifier.padding(16.dp)) {
                     FieldLabel("系统提示词")
                     TextField(
-                        value = draft.systemPrompt,
-                        onValueChange = { v -> update { it.copy(systemPrompt = v) } },
+                        state = rememberSyncedTextFieldState(draft.systemPrompt) { v ->
+                            update { it.copy(systemPrompt = v) }
+                        },
                         modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp),
-                        minLines = 3,
-                        maxLines = 6,
+                        lineLimits = TextFieldLineLimits.MultiLine(3, 6),
                         label = "追加在内置提示词之前",
                         useLabelAsPlaceholder = true,
                     )
@@ -556,27 +556,22 @@ private fun HeaderRow(
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             FieldLabel("请求头名称")
             TextField(
-                value = header.name,
-                onValueChange = onNameChange,
+                state = rememberSyncedTextFieldState(header.name, onNameChange),
                 modifier = Modifier.fillMaxWidth(),
                 label = "名称，如 X-User-Agent",
                 useLabelAsPlaceholder = true,
-                singleLine = true,
+                lineLimits = TextFieldLineLimits.SingleLine,
             )
             FieldLabel("请求头取值")
-            TextField(
-                value = header.value,
-                onValueChange = onValueChange,
-                modifier = Modifier.fillMaxWidth(),
+            GkSecureTextField(
+                state = rememberSyncedTextFieldState(
+                    value = header.value,
+                    onValueChange = onValueChange,
+                ),
                 label = "值",
-                useLabelAsPlaceholder = true,
-                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+                passwordVisible = visible,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                visualTransformation = if (visible) {
-                    VisualTransformation.None
-                } else {
-                    PasswordVisualTransformation()
-                },
             )
         }
         Row(
