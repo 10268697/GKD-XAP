@@ -74,10 +74,19 @@ fun useSubsGroup(
  */
 val LocalActiveRoute = staticCompositionLocalOf<() -> Any?> { { null } }
 
+/**
+ * Milliseconds elapsed since the last navigation (Long.MAX_VALUE when there was none).
+ * Navigation disposes and recreates the covered page; a recreated search field must not mistake
+ * itself for a freshly opened one and re-fire its delayed focus, which would pop the keyboard
+ * onto the new page ~300ms later.
+ */
+val LocalNavigationElapsed = staticCompositionLocalOf<() -> Long> { { Long.MAX_VALUE } }
+
 @Composable
 fun Modifier.autoFocus(immediateFocus: Boolean = false): Modifier {
     val focusRequester = remember { FocusRequester() }
     val readActiveRoute = LocalActiveRoute.current
+    val readNavigationElapsed = LocalNavigationElapsed.current
     // Captured once when this field first composes, i.e. the route that asked for the focus.
     // No key: a fresh `provides { ... }` lambda on every recomposition must not reset it.
     val ownerRoute = remember { readActiveRoute() }
@@ -87,9 +96,12 @@ fun Modifier.autoFocus(immediateFocus: Boolean = false): Modifier {
         }
         // Page navigated away while we waited (typically: search field expanded, then an app
         // tapped): do not steal focus back to the hidden page.
-        if (readActiveRoute() == ownerRoute) {
-            focusRequester.requestFocus()
-        }
+        if (readActiveRoute() != ownerRoute) return@LaunchedEffect
+        // Also covers the case where the field is recreated *after* navigation: `ownerRoute`
+        // then equals the new top route and the guard above cannot tell it apart from a fresh
+        // focus request. A recent navigation suppresses it regardless.
+        if (readNavigationElapsed() < 500L) return@LaunchedEffect
+        focusRequester.requestFocus()
     }
     return focusRequester(focusRequester)
 }

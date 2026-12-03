@@ -2,6 +2,8 @@ package li.gkd.app
 
 import android.content.Intent
 import android.net.Uri
+import android.os.SystemClock
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.annotation.MainThread
 import li.gkd.app.platform.lifecycle.RuntimeStateSynchronizer
 import li.gkd.app.platform.service.ServiceController
@@ -136,6 +138,9 @@ class MainViewModel : BaseViewModel() {
     val backStack: NavBackStack = navBackStackOf(HomeRoute)
     val topRoute get() = backStack.last()
 
+    /** Uptime millis of the last navigation, used to suppress auto-focus on recreated fields. */
+    val lastNavigationAt = mutableLongStateOf(0L)
+
     /** 最近一次 popPage 是否触发了返回转场（含预测性返回手势的预览窗口），由首页在转场结束后复位。 */
     val popTransitionFlow = MutableStateFlow(false)
 
@@ -145,6 +150,7 @@ class MainViewModel : BaseViewModel() {
         if (backThrottleTimer.expired() && backStack.size > 1) {
             val old = backStack.last()
             backStack.removeAt(backStack.lastIndex)
+            lastNavigationAt.value = SystemClock.uptimeMillis()
             popTransitionFlow.value = true
             LogUtils.d("popPage", "$old -> ${backStack.last()}", loc = loc)
         }
@@ -162,6 +168,7 @@ class MainViewModel : BaseViewModel() {
             } else {
                 backStack.add(navKey)
             }
+            lastNavigationAt.value = SystemClock.uptimeMillis()
             popTransitionFlow.value = false
             LogUtils.d("navigatePage", "$old -> ${backStack.last()}", loc = loc)
         }

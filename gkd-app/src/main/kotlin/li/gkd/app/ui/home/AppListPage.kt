@@ -246,6 +246,10 @@ fun useAppListPage(): ScaffoldExt {
                                 // 输入法会在新页面布局变化后自己弹回来，表现为「键盘弹两次」。
                                 focusManager.clearFocus()
                                 context.imeController.requestHide()
+                                // Close the search bar before navigating: a covered page stays
+                                // composed and can be recreated during the transition, and its
+                                // recreated search field would re-fire autoFocus on the new page.
+                                vm.closeSearch()
                                 mainVm.navigatePage(AppConfigRoute(appInfo.id))
                             }
                         },

@@ -13,6 +13,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalFocusManager
 import li.gkd.app.ui.component.LocalActiveRoute
+import li.gkd.app.ui.component.LocalNavigationElapsed
+import android.os.SystemClock
 import kotlin.reflect.KClass
 import top.yukonga.miuix.kmp.nav.core.NavKey
 import top.yukonga.miuix.kmp.nav.core.NavDisplay
@@ -165,7 +167,14 @@ fun MainNavigation() {
         }
         onDispose { }
     }
-    CompositionLocalProvider(LocalActiveRoute provides { mainVm.topRoute }) {
+    CompositionLocalProvider(
+        LocalActiveRoute provides { mainVm.topRoute },
+        LocalNavigationElapsed provides {
+            mainVm.lastNavigationAt.value.let { at ->
+                if (at == 0L) Long.MAX_VALUE else SystemClock.uptimeMillis() - at
+            }
+        },
+    ) {
         NavDisplay(
             backStack = mainVm.backStack,
             onBack = mainVm::popPage,
