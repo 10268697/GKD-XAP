@@ -1,10 +1,15 @@
 {
-  "versionCode": 166,
-  "versionName": "1.6.1-beta",
-  "changelog": "v1.6.1-beta\n\n这是 v1.6.0-beta 的修复版，只修一个界面问题，其它与 v1.6.0-beta 一致，可以直接覆盖安装。\n- 修复：应用列表等页面向下滚动后，顶栏的排序、白名单按钮会出现明显偏大的玻璃底色块，看起来像按钮突然变大。现在顶栏图标按钮统一为透明底，与搜索按钮一致，滚动时不再有底色块\n- 注意：这仍是 pre-release 测试版，正式通道是 v1.5.13；如有其它图标或界面问题请反馈，可覆盖回退到正式版\n",
-  "downloadUrl": "https://github.com/10268697/GKD-XAP/releases/download/v1.6.1-beta/GKD-XAP-v1.6.1-beta.apk",
+  "versionCode": 167,
+  "versionName": "1.6.2-beta",
+  "changelog": "v1.6.2-beta\n\n本版把 miuix 从 0.9.5-rc03 升到 rc04，并同步升级 Kotlin/KSP 工具链；界面与功能与 v1.6.1-beta 一致，可以直接覆盖安装。\n- 变更：miuix 升级至 0.9.5-rc04；Kotlin 2.4.21→2.5.0、KSP 2.3.13→2.3.15\n- 修复：上游 rc04 修正了背景模糊采样边界、玻璃 shader 与裁剪 backdrop 对齐、主题指示默认值，以及 OriginOS 系统应用的强制深色渲染\n- 注意：这仍是 pre-release 测试版，正式通道是 v1.5.13；如有界面问题请反馈，可覆盖回退到正式版\n",
+  "downloadUrl": "https://github.com/10268697/GKD-XAP/releases/download/v1.6.2-beta/GKD-XAP-v1.6.2-beta.apk",
   "fileSize": 0,
   "versionLogs": [
+    {
+      "name": "1.6.2-beta",
+      "code": 167,
+      "desc": "本版把 miuix 从 0.9.5-rc03 升到 rc04，并同步升级 Kotlin/KSP 工具链；界面与功能与 v1.6.1-beta 一致，可以直接覆盖安装。\n- 变更：miuix 升级至 0.9.5-rc04；Kotlin 2.4.21→2.5.0、KSP 2.3.13→2.3.15\n- 修复：上游 rc04 修正了背景模糊采样边界、玻璃 shader 与裁剪 backdrop 对齐、主题指示默认值，以及 OriginOS 系统应用的强制深色渲染\n- 注意：这仍是 pre-release 测试版，正式通道是 v1.5.13；如有界面问题请反馈，可覆盖回退到正式版\n"
+    },
     {
       "name": "1.6.1-beta",
       "code": 166,
