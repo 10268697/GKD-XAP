@@ -3,7 +3,7 @@
   "versionName": "1.6.6-beta",
   "changelog": "v1.6.6-beta\n\n跟随上游 miuix 从 0.9.5-rc04 升级到 0.9.5-rc05，纯依赖升级，功能与 v1.6.5-beta 一致，可直接覆盖安装。\n- 升级：miuix 0.9.5-rc05——Monet 动态取色统一、底部弹层配色层次优化、GlassBottomSheet 标题区模糊修复、宽屏 GlassDialog 动效对齐\n- 继承 v1.6.5-beta：输入法人残留修复、API Key 显示/隐藏图标修正\n- 注意：这仍是 pre-release 测试版，正式通道是 v1.5.13；如有界面问题请反馈，可覆盖回退到正式版\n",
   "downloadUrl": "https://github.com/10268697/GKD-XAP/releases/download/v1.6.6-beta/GKD-XAP-v1.6.6-beta.apk",
-  "fileSize": 0,
+  "fileSize": 6026810,
   "versionLogs": [
     {
       "name": "1.6.6-beta",
@@ -226,5 +226,5 @@
       "desc": "- 全量 MIUIX 界面（顶栏模糊、悬浮底栏、液态玻璃 FAB）\n- 预测式返回开关；动态取色默认关闭\n- 订阅添加/修改/刷新时显示加载进度\n- 触发提示支持流体云 / 灵动岛实时通知，并可自定义存在时间"
     }
   ],
-  "sha256": null
+  "sha256": "d93284dcbcee5c39a962380eba1a9d8166d9dcc17773d14d42d2a04681c23eb3"
 }
