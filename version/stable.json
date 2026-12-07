@@ -1,10 +1,15 @@
 {
-  "versionCode": 170,
-  "versionName": "1.6.5-beta",
-  "changelog": "v1.6.5-beta\n\n这是 v1.6.4-beta 的修复版，只修输入法残留这一个问题，其它与 v1.6.4-beta 一致，可以直接覆盖安装。\n- 修复：从应用列表搜索结果点进应用详情页后输入法仍然弹出。根因是导航转场时应用列表页被重建，重建的搜索框把新页面误当成自己的归属，延迟 300ms 的自动聚焦又把键盘抢回详情页。现在导航后短时间内不再自动聚焦，且点应用进详情前会先关掉搜索框，从源头移除会被重建的聚焦字段\n- 继承 v1.6.4-beta 的两项修复：搜索框延迟自动聚焦的路由守卫、API Key 显示/隐藏按钮的闭眼/睁眼图标\n- 注意：这仍是 pre-release 测试版，正式通道是 v1.5.13；如有界面问题请反馈，可覆盖回退到正式版\n",
-  "downloadUrl": "https://github.com/10268697/GKD-XAP/releases/download/v1.6.5-beta/GKD-XAP-v1.6.5-beta.apk",
-  "fileSize": 6030086,
+  "versionCode": 171,
+  "versionName": "1.6.6-beta",
+  "changelog": "v1.6.6-beta\n\n跟随上游 miuix 从 0.9.5-rc04 升级到 0.9.5-rc05，纯依赖升级，功能与 v1.6.5-beta 一致，可直接覆盖安装。\n- 升级：miuix 0.9.5-rc05——Monet 动态取色统一、底部弹层配色层次优化、GlassBottomSheet 标题区模糊修复、宽屏 GlassDialog 动效对齐\n- 继承 v1.6.5-beta：输入法人残留修复、API Key 显示/隐藏图标修正\n- 注意：这仍是 pre-release 测试版，正式通道是 v1.5.13；如有界面问题请反馈，可覆盖回退到正式版\n",
+  "downloadUrl": "https://github.com/10268697/GKD-XAP/releases/download/v1.6.6-beta/GKD-XAP-v1.6.6-beta.apk",
+  "fileSize": 0,
   "versionLogs": [
+    {
+      "name": "1.6.6-beta",
+      "code": 171,
+      "desc": "跟随上游 miuix 从 0.9.5-rc04 升级到 0.9.5-rc05，纯依赖升级，功能与 v1.6.5-beta 一致，可直接覆盖安装。\n- 升级：miuix 0.9.5-rc05——Monet 动态取色统一、底部弹层配色层次优化、GlassBottomSheet 标题区模糊修复、宽屏 GlassDialog 动效对齐\n- 继承 v1.6.5-beta：输入法人残留修复、API Key 显示/隐藏图标修正\n- 注意：这仍是 pre-release 测试版，正式通道是 v1.5.13；如有界面问题请反馈，可覆盖回退到正式版\n"
+    },
     {
       "name": "1.6.5-beta",
       "code": 170,
@@ -221,5 +226,5 @@
       "desc": "- 全量 MIUIX 界面（顶栏模糊、悬浮底栏、液态玻璃 FAB）\n- 预测式返回开关；动态取色默认关闭\n- 订阅添加/修改/刷新时显示加载进度\n- 触发提示支持流体云 / 灵动岛实时通知，并可自定义存在时间"
     }
   ],
-  "sha256": "ef30545b8035c8c0b0c12e67219f5a464d42a95edd093938a63233570634a768"
+  "sha256": null
 }
