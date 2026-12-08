@@ -3,7 +3,7 @@
   "versionName": "1.6.7-beta",
   "changelog": "v1.6.7-beta\n\n更新开屏品牌 logo，并做了一轮依赖精简与升级，可直接覆盖安装。\n- 开屏：品牌纹样（三人形 + 菱形）替代原来的 GKD 字母，下方带 GKD-XAP 字样，深浅主题分别适配黑白配色，与桌面图标视觉统一\n- 关于：分享弹窗移除 Google Play 链接，只保留分享 APK 与保存到下载\n- 优化：删除零引用的 material-icons-extended（debug 包体积减少约 7.45 MB，正式包因 R8 已剥离未用图标，体积不变）\n- 升级：Compose 1.13.1、AGP 9.5.3、Coil 3.7.0、Ktor 3.6.2、Lifecycle 2.11.1、serialization 1.13.0 等依赖补丁版本\n- 继承 v1.6.6-beta：miuix 0.9.5-rc05\n- 注意：这仍是 pre-release 测试版，正式通道是 v1.5.13；如有界面问题请反馈，可覆盖回退到正式版\n",
   "downloadUrl": "https://github.com/10268697/GKD-XAP/releases/download/v1.6.7-beta/GKD-XAP-v1.6.7-beta.apk",
-  "fileSize": 0,
+  "fileSize": 6037738,
   "versionLogs": [
     {
       "name": "1.6.7-beta",
@@ -231,5 +231,5 @@
       "desc": "- 全量 MIUIX 界面（顶栏模糊、悬浮底栏、液态玻璃 FAB）\n- 预测式返回开关；动态取色默认关闭\n- 订阅添加/修改/刷新时显示加载进度\n- 触发提示支持流体云 / 灵动岛实时通知，并可自定义存在时间"
     }
   ],
-  "sha256": null
+  "sha256": "5256bf7d903b354363ae3bb1cc371b81d5cd5edf21b687f96a36dc633f8bbab0"
 }
