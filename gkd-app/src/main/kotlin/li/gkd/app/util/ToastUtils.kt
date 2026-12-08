@@ -132,7 +132,7 @@ object ToastUtils {
                 triggerTime = t
                 val text = ActionToastTemplate.render(
                     storeFlow.value.actionToast,
-                    rule.rule.name.toString(),
+                    rule.rule.name,
                     rule.g.group.name,
                     actionCountFlow.value,
                 )
