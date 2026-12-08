@@ -29,8 +29,8 @@ android {
     namespace = "li.gkd.app"
     defaultConfig {
         applicationId = "li.songe.gkdxap"
-        versionCode = 171
-        versionName = "1.6.6-beta"
+        versionCode = 172
+        versionName = "1.6.7-beta"
 
         // 仅对 src/androidTest 生效：这个值只会写进 test APK 的 <instrumentation> 标签，
         // 不会出现在 app APK 的 manifest 里，也不参与 assembleGkdRelease。
