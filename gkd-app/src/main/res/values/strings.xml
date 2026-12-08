@@ -388,7 +388,6 @@
     <string name="global_rule_shadowed_by_app_rule">当前应用存在匹配的应用规则组，按订阅设置停用此全局规则</string>
     <string name="global_rules">全局规则</string>
     <string name="global_rules_view_list">查看全局规则列表</string>
-    <string name="google_play_label">Google Play</string>
     <string name="group_title">分组</string>
     <string name="help_title">帮助</string>
     <string name="help_view">查看帮助</string>

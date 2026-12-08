@@ -27,7 +27,6 @@ import li.gkd.app.ui.component.GkAlertDialog
 import li.gkd.app.ui.component.GkTextListDialog
 import li.gkd.app.ui.share.launchUiAction
 import li.gkd.app.util.IntentUtils
-import li.gkd.app.util.PLAY_STORE_URL
 import li.gkd.app.util.ShortUrlSet
 import li.gkd.app.util.format
 import li.gkd.app.util.getShareApkFile
@@ -147,9 +146,6 @@ private fun ShareAppDialog(
                         )) return@launchUiAction
                     }
                     context.saveFileToDownloads(getShareApkFile())
-                },
-                UiStrings.google_play_label to {
-                    mainVm.openUrl(PLAY_STORE_URL)
                 },
             )
         )
