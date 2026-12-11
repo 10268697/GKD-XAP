@@ -3,7 +3,7 @@
   "versionName": "1.6.10-beta",
   "changelog": "v1.6.10-beta\n\n改善液态玻璃底栏的通透观感，可直接覆盖安装。\n- 调整：悬浮底栏的液态玻璃不透明度从默认降到 0.6，并换用折射/高光更强的 Bionic 样式；深色模式下底栏更通透，能透出更多下方内容，缩小与 GKD-XA 的观感差距\n- 继承 v1.6.9-beta：miuix 0.9.5-rc06 升级与 backdrop 捕获机制适配都在\n- 注意：这仍是 pre-release 测试版，正式通道是 v1.5.13；如需看到效果，请在设置里开启「悬浮底栏 + 液态玻璃」并切到深色模式；如有界面问题请反馈，可覆盖回退到正式版\n",
   "downloadUrl": "https://github.com/10268697/GKD-XAP/releases/download/v1.6.10-beta/GKD-XAP-v1.6.10-beta.apk",
-  "fileSize": 0,
+  "fileSize": 6036754,
   "versionLogs": [
     {
       "name": "1.6.10-beta",
@@ -246,5 +246,5 @@
       "desc": "- 全量 MIUIX 界面（顶栏模糊、悬浮底栏、液态玻璃 FAB）\n- 预测式返回开关；动态取色默认关闭\n- 订阅添加/修改/刷新时显示加载进度\n- 触发提示支持流体云 / 灵动岛实时通知，并可自定义存在时间"
     }
   ],
-  "sha256": null
+  "sha256": "1b673d93b7f654e40c8195307bf7d853d5e724ab4cdda62bbe1ebf6541f78d41"
 }
