@@ -1,10 +1,15 @@
 {
-  "versionCode": 173,
-  "versionName": "1.6.8-beta",
-  "changelog": "v1.6.8-beta\n\n修复触发提示的子规则名称为空时显示 null 的问题，可直接覆盖安装。\n- 修复：订阅里的规则没有填写名称时，触发提示（Toast / 实时通知）曾显示字面量「null」。现在子规则名为空会回退显示规则名称；如果模板同时写了 ${1}/${2}，也只会显示一次规则名称，不会重复\n- 继承 v1.6.7-beta：开屏品牌 logo、关于页移除 Google Play 链接、依赖精简与升级、miuix 0.9.5-rc05\n- 注意：这仍是 pre-release 测试版，正式通道是 v1.5.13；如有界面问题请反馈，可覆盖回退到正式版\n",
-  "downloadUrl": "https://github.com/10268697/GKD-XAP/releases/download/v1.6.8-beta/GKD-XAP-v1.6.8-beta.apk",
-  "fileSize": 6041838,
+  "versionCode": 174,
+  "versionName": "1.6.9-beta",
+  "changelog": "v1.6.9-beta\n\n跟进 miuix 0.9.5-rc06，适配 backdrop 捕获机制变更，可直接覆盖安装。\n- 升级：miuix 0.9.5-rc05 → 0.9.5-rc06（七件套同步）\n- 适配：rc06 移除了 rememberLayerBackdrop 的 onDraw lambda，改用 backgroundColor 参数绘制底色；页面 backdrop 已按新 API 迁移\n- 改善：rc06 将 backdrop 自采样从崩溃改为「跳过 + 警告」，降低递归绘制导致崩溃的风险\n- 继承 v1.6.8-beta：触发提示子规则名为空时不再显示 null；更早的开屏品牌 logo、关于页移除 Google Play 链接、依赖精简与升级都在\n- 注意：这仍是 pre-release 测试版，正式通道是 v1.5.13；如有界面问题请反馈，可覆盖回退到正式版\n",
+  "downloadUrl": "https://github.com/10268697/GKD-XAP/releases/download/v1.6.9-beta/GKD-XAP-v1.6.9-beta.apk",
+  "fileSize": 0,
   "versionLogs": [
+    {
+      "name": "1.6.9-beta",
+      "code": 174,
+      "desc": "跟进 miuix 0.9.5-rc06，适配 backdrop 捕获机制变更，可直接覆盖安装。\n- 升级：miuix 0.9.5-rc05 → 0.9.5-rc06（七件套同步）\n- 适配：rc06 移除了 rememberLayerBackdrop 的 onDraw lambda，改用 backgroundColor 参数绘制底色；页面 backdrop 已按新 API 迁移\n- 改善：rc06 将 backdrop 自采样从崩溃改为「跳过 + 警告」，降低递归绘制导致崩溃的风险\n- 继承 v1.6.8-beta：触发提示子规则名为空时不再显示 null；更早的开屏品牌 logo、关于页移除 Google Play 链接、依赖精简与升级都在\n- 注意：这仍是 pre-release 测试版，正式通道是 v1.5.13；如有界面问题请反馈，可覆盖回退到正式版\n"
+    },
     {
       "name": "1.6.8-beta",
       "code": 173,
@@ -236,5 +241,5 @@
       "desc": "- 全量 MIUIX 界面（顶栏模糊、悬浮底栏、液态玻璃 FAB）\n- 预测式返回开关；动态取色默认关闭\n- 订阅添加/修改/刷新时显示加载进度\n- 触发提示支持流体云 / 灵动岛实时通知，并可自定义存在时间"
     }
   ],
-  "sha256": "642d31d442116c2668bf05b6686d627534692dd5753016581fbec5f74840ea0c"
+  "sha256": null
 }

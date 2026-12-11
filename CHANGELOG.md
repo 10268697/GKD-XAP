@@ -1,5 +1,14 @@
 # 更新内容
 
+## v1.6.9-beta（2026-12-11）
+
+跟进 miuix 0.9.5-rc06，适配 backdrop 捕获机制变更，可直接覆盖安装。
+- 升级：miuix 0.9.5-rc05 → 0.9.5-rc06（七件套同步）
+- 适配：rc06 移除了 rememberLayerBackdrop 的 onDraw lambda，改用 backgroundColor 参数绘制底色；页面 backdrop 已按新 API 迁移
+- 改善：rc06 将 backdrop 自采样从崩溃改为「跳过 + 警告」，降低递归绘制导致崩溃的风险
+- 继承 v1.6.8-beta：触发提示子规则名为空时不再显示 null；更早的开屏品牌 logo、关于页移除 Google Play 链接、依赖精简与升级都在
+- 注意：这仍是 pre-release 测试版，正式通道是 v1.5.13；如有界面问题请反馈，可覆盖回退到正式版
+
 ## v1.6.8-beta（2026-12-09）
 
 修复触发提示的子规则名称为空时显示 null 的问题，可直接覆盖安装。
