@@ -246,10 +246,7 @@ private fun MiuixDockedNavScaffold(
 ) {
     val mainVm = MainViewModel.requireCurrent()
     val surfaceColor = MiuixTheme.colorScheme.surface
-    val backdrop = rememberLayerBackdrop {
-        drawRect(surfaceColor)
-        drawContent()
-    }
+    val backdrop = rememberLayerBackdrop(backgroundColor = surfaceColor)
     val barColor = if (blurActive) Color.Transparent else surfaceColor
     val blurColors = BlurDefaults.blurColors(
         blendColors = listOf(
@@ -345,10 +342,7 @@ private fun MiuixFloatingNavScaffold(
             BlendColorEntry(color = surfaceContainer.copy(alpha = 0.6f)),
         ),
     )
-    val backdrop = rememberLayerBackdrop {
-        drawRect(surfaceColor)
-        drawContent()
-    }
+    val backdrop = rememberLayerBackdrop(backgroundColor = surfaceColor)
     val glassActive = blurActive
     val floatingBarColor = if (glassActive) Color.Transparent else surfaceContainer
     val layoutDirection = LocalLayoutDirection.current

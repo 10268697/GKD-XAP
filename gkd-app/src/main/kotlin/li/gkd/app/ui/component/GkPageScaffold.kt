@@ -101,10 +101,7 @@ fun GkPageScaffold(
     val barScope = remember(scrollBehavior, barColor) {
         GkPageBarScope(scrollBehavior = scrollBehavior, barColor = barColor)
     }
-    val backdrop = rememberLayerBackdrop {
-        drawRect(surfaceColor)
-        drawContent()
-    }
+    val backdrop = rememberLayerBackdrop(backgroundColor = surfaceColor)
 
     CompositionLocalProvider(LocalLayerBackdrop provides backdrop) {
         MiuixScaffold(
