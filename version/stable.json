@@ -3,7 +3,7 @@
   "versionName": "1.6.11-beta",
   "changelog": "v1.6.11-beta\n\n跟进 Miuix 0.9.5-rc07 并优化点开搜索时的输入框，可直接覆盖安装。\n- 升级：Miuix 0.9.5-rc07（官方 Maven Central 暂未上架，采用上游 v0.9.5-rc07 标签本地构建的 Android 产物），升级即得弹窗退场释放底层触摸、底部弹层回弹关闭动画、统一平滑圆角与半透明填充偏色修复等\n- 新增：点开搜索后显示 Miuix 风格胶囊搜索框（放大镜 + 输入时清除按钮），保持「点开才出现、在当前页就地过滤」的交互不变\n- 修复：订阅规则 position 里显式写成 null 的可选坐标不再被当成字符串「null」，避免整条规则组失效\n- 继承 v1.6.10-beta：液态玻璃底栏通透度调整\n- 注意：这仍是 pre-release 测试版，正式通道是 v1.5.13；如 rc07 有界面回归请反馈，可覆盖回退\n",
   "downloadUrl": "https://github.com/10268697/GKD-XAP/releases/download/v1.6.11-beta/GKD-XAP-v1.6.11-beta.apk",
-  "fileSize": 0,
+  "fileSize": 6029682,
   "versionLogs": [
     {
       "name": "1.6.11-beta",
@@ -251,5 +251,5 @@
       "desc": "- 全量 MIUIX 界面（顶栏模糊、悬浮底栏、液态玻璃 FAB）\n- 预测式返回开关；动态取色默认关闭\n- 订阅添加/修改/刷新时显示加载进度\n- 触发提示支持流体云 / 灵动岛实时通知，并可自定义存在时间"
     }
   ],
-  "sha256": null
+  "sha256": "65ceeb54f6b2336b6443ee25e6a44f3d02208f567d6dd8639ddc2edbd59de856"
 }
