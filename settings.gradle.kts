@@ -30,6 +30,11 @@ include(
 
 dependencyResolutionManagement {
     repositories {
+        // Locally built Miuix 0.9.5-rc07 (not yet on Maven Central); scoped to this group only.
+        maven {
+            url = uri("libs/miuix-rc07")
+            content { includeGroup("top.yukonga.miuix.kmp") }
+        }
         mavenCentral()
         google {
             content {
