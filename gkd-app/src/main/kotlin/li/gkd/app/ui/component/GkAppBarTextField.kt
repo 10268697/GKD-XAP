@@ -2,6 +2,7 @@ package li.gkd.app.ui.component
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -21,8 +22,14 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import li.gkd.app.ui.style.GkUi
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.SearchBarDefaults
+import top.yukonga.miuix.kmp.basic.SearchClearButton
 import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.theme.LocalContentColor
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Search
+import top.yukonga.miuix.kmp.squircle.squircleBackground
+import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
@@ -35,7 +42,8 @@ fun GkAppBarTextField(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
-    val textStyle = MiuixTheme.textStyles.title3.copy(color = LocalContentColor.current)
+    val capsuleContentColor = MiuixTheme.colorScheme.onSurfaceContainerHigh
+    val textStyle = MiuixTheme.textStyles.title3.copy(color = capsuleContentColor)
     val state = rememberSyncedTextFieldState(value) { onValueChange(it.replace("\n", "")) }
     val keyboardAction = remember(keyboardActions) { keyboardActions.toKeyboardActionHandler() }
 
@@ -50,7 +58,7 @@ fun GkAppBarTextField(
             state = state,
             modifier = modifier
                 .fillMaxWidth()
-                .heightIn(min = GkUi.MinTouchTarget)
+                .padding(horizontal = SearchBarDefaults.InsideMargin.width)
                 .semantics { contentDescription = hint },
             textStyle = textStyle,
             cursorBrush = SolidColor(MiuixTheme.colorScheme.primary),
@@ -59,19 +67,56 @@ fun GkAppBarTextField(
             interactionSource = interactionSource,
             lineLimits = TextFieldLineLimits.SingleLine,
             decorator = TextFieldDecorator { innerTextField ->
-                // No Material indicator or container: the surrounding Miuix app bar is the chrome.
+                // Miuix SearchBar capsule chrome, rendered only while the caller's search mode is open.
                 Box(
-                    modifier = Modifier.padding(bottom = 4.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = GkUi.MinTouchTarget)
+                        .squircleBackground(
+                            color = MiuixTheme.colorScheme.surfaceContainerHigh,
+                            cornerRadius = 20.dp,
+                        ),
                     contentAlignment = Alignment.CenterStart,
                 ) {
-                    if (state.text.isEmpty()) {
-                        Text(
-                            text = hint,
-                            style = textStyle,
-                            color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            modifier = Modifier.padding(
+                                start = SearchBarDefaults.LeadingIconStartPadding,
+                                end = SearchBarDefaults.LeadingIconEndPadding,
+                            ),
+                            painter = rememberSymbolPainter(MiuixIcons.Symbol.Search, defaultSize = 20.dp),
+                            tint = capsuleContentColor,
+                            contentDescription = null,
                         )
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = SearchBarDefaults.InputFieldMinHeight),
+                            contentAlignment = Alignment.CenterStart,
+                        ) {
+                            if (state.text.isEmpty()) {
+                                Text(
+                                    text = hint,
+                                    style = textStyle,
+                                    color = capsuleContentColor,
+                                )
+                            }
+                            innerTextField()
+                        }
+                        if (state.text.isNotEmpty()) {
+                            SearchClearButton(
+                                onClick = { state.edit { replace(0, length, "") } },
+                                modifier = Modifier.padding(
+                                    start = SearchBarDefaults.TrailingIconStartPadding,
+                                    end = SearchBarDefaults.TrailingIconEndPadding,
+                                ),
+                                contentDescription = "Clear",
+                            )
+                        }
                     }
-                    innerTextField()
                 }
             },
         )
