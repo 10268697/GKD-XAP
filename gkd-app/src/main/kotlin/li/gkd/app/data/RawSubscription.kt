@@ -9,6 +9,7 @@ import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.boolean
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonArray
@@ -628,12 +629,12 @@ data class RawSubscription(
         private fun getPosition(jsonObject: JsonObject?, useSelf: Boolean = false): Position? {
             return when (val element = if (useSelf) jsonObject else jsonObject?.get("position")) {
                 is JsonObject -> Position(
-                    left = element["left"]?.jsonPrimitive?.content,
-                    bottom = element["bottom"]?.jsonPrimitive?.content,
-                    top = element["top"]?.jsonPrimitive?.content,
-                    right = element["right"]?.jsonPrimitive?.content,
-                    x = element["x"]?.jsonPrimitive?.content,
-                    y = element["y"]?.jsonPrimitive?.content,
+                    left = element["left"]?.jsonPrimitive?.contentOrNull,
+                    bottom = element["bottom"]?.jsonPrimitive?.contentOrNull,
+                    top = element["top"]?.jsonPrimitive?.contentOrNull,
+                    right = element["right"]?.jsonPrimitive?.contentOrNull,
+                    x = element["x"]?.jsonPrimitive?.contentOrNull,
+                    y = element["y"]?.jsonPrimitive?.contentOrNull,
                 )
 
                 else -> null
